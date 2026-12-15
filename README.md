@@ -12,6 +12,9 @@ Minecraft Java 26.3 · Fabric · put the jar into `.minecraft/mods` · all versi
 BaseFinder is a client-side Fabric mod for **Minecraft Java 26.3** (Java 25), focused on finding bases,
 stashes and player activity, plus a set of PvP and quality-of-life tools.
 
+🍩 **Tested on DonutSMP.** The economy helpers (shop, spawner selling, orders, auction tools) are made for it.
+*Not affiliated with or endorsed by DonutSMP.*
+
 ## Screenshots
 
 | Base Finder + Base ESP | X-Ray (cage style) |
@@ -70,7 +73,8 @@ Only download the mod from this GitHub page. Jars sent to you in DMs or posted o
 
 ## Disclaimer
 
-Many servers forbid X-Ray, ESP and combat automation. Using these features on such servers can get you banned.
+Many servers, including DonutSMP, forbid X-Ray, ESP and combat automation. Using these features on such servers
+can get you banned.
 You use this mod at your own risk.
 
 ## Feedback
