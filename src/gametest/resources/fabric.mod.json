@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"id": "basefinder-test",
+	"version": "1.0.0",
+	"name": "BaseFinder Tests",
+	"environment": "client",
+	"entrypoints": {
+		"fabric-client-gametest": [
+			"com.emre.basefinder.test.BaseFinderClientTest"
+		]
+	},
+	"depends": {
+		"basefinder": "*"
+	}
+}

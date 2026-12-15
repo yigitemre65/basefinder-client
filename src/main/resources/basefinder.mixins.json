@@ -1,0 +1,46 @@
+{
+	"required": true,
+	"package": "com.emre.basefinder.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"AbstractContainerScreenAccessor",
+		"BlockEntityRenderDispatcherMixin",
+		"BlockItemInvoker",
+		"BlockStatePredictionHandlerAccessor",
+		"ClientLevelPredictionAccessor",
+		"BossHealthOverlayAccessor",
+		"CameraMixin",
+		"ChatComponentAccessor",
+		"ClientChunkCacheMixin",
+		"ClientLevelMixin",
+		"ClientPacketListenerMixin",
+		"ConnectionMixin",
+		"EntityHooksMixin",
+		"EntityRenderDispatcherMixin",
+		"FishingHookInvoker",
+		"FogRendererMixin",
+		"FontMixin",
+		"GuiGraphicsTextMixin",
+		"KeyMappingMixin",
+		"KeyboardInputMixin",
+		"LevelWeatherAccessor",
+		"LocalPlayerMixin",
+		"LightmapMixin",
+		"LivingEntityAccessor",
+		"MinecraftAccessor",
+		"MinecraftMixin",
+		"MouseHandlerMixin",
+		"MultiPlayerGameModeAccessor",
+		"MultiPlayerGameModeMixin",
+		"ParticleEngineMixin",
+		"SectionCompilerMixin",
+		"SoundManagerMixin",
+		"sodium.SodiumMeshingTaskMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

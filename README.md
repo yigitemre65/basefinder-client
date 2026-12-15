@@ -1,0 +1,58 @@
+# BaseFinder Client (BETA)
+
+> ⚠️ **This is a BETA release.** Expect bugs, unfinished features and breaking changes between versions.
+> Please report problems and ideas in the feedback group:
+> **Telegram: https://t.me/+kpTBOKKk08hkOTFk**
+
+BaseFinder is a client-side Fabric mod for **Minecraft Java 26.3** (Java 25), focused on finding bases,
+stashes and player activity, plus a set of PvP and quality-of-life tools.
+
+## Features (overview)
+
+**Base & stash finding**
+- **Base Finder**: scans loaded chunks for player traces (storage, shulkers, ender chests, beacons, beds, hoppers,
+  redstone, farms, hidden light, player-placed spawners), scores them (camp / base / large base) and remembers every
+  site per world and dimension.
+- **Base Map** (`,`): top-down map of all remembered sites, hunt suggestions and scanned area.
+- **Storage ESP / Base ESP / Block ESP / Item ESP / Entity ESP**, **Tunnel ESP**, **Hole ESP**, **Light Finder**,
+  **Suspicious ESP**, **Player Chunks**, **F3 Radar**.
+- **Natural Chunks**: marks untouched vs. modified chunks while flying.
+- **Special Chunks**: growth-based traces of long player presence (amethyst, cave vines, bee nests, berries, crops).
+- **Bastion Finder** with persistent memory, **Ancient Debris Finder** with route planning, **Ore Sim** (seed-based).
+- **X-Ray** (cage style), **Fullbright**, **Freecam**, **Free Look**, **Zoom**, **No Fog**.
+
+**PvP**
+- **Pro PvP** (hold-key package: totem, crystals, obsidian, sword combo, gapple, pearl escape).
+- **Auto Totem**, **Crystal Macro**, **Auto Crystal**, **Anchor Macro / Double / Safe Anchor**, **Predict Double Hand**,
+  **TriggerBot**, **AimAssist**, **Pearl Chase**, **Key Pearl**, **Auto Mace**, **Shield Breaker**, **Hitboxes**,
+  **Jump Reset**, **Target HUD**, **Friends / Teams**.
+
+**Utilities**
+- DonutSMP helpers (shop, spawner sell, orders, auction tools), **Auto Tpa**, **Staff Alert**, **Waypoints**,
+  **Printer**, **Auto Enchant**, **Farm Optimizer**, HUD widgets (coordinates, stats, keybinds, notifications).
+
+Open the **ClickGUI** with `Right Shift`. Settings are saved in `config/basefinder.properties`.
+
+## Installation
+
+1. Install [Fabric Loader](https://fabricmc.net/) for Minecraft 26.3 and [Fabric API](https://modrinth.com/mod/fabric-api).
+2. Download the BaseFinder jar from the [Releases](../../releases) page (when available) and put it in `.minecraft/mods`.
+3. Optional: Sodium is supported.
+
+## Disclaimer
+
+Many servers forbid X-Ray, ESP and combat automation. Using these features on such servers can get you banned.
+You use this mod at your own risk.
+
+## Feedback
+
+Bug reports, crash logs (`.minecraft/logs/latest.log`) and feature requests:
+**https://t.me/+kpTBOKKk08hkOTFk**
+
+## License
+
+**All rights reserved.** The source code is published for viewing only. Copying, modifying, redistributing,
+re-uploading or using this code (in whole or in part) in other projects is **not permitted** without written
+permission from the author. See [LICENSE](LICENSE).
+
+Third-party: the bundled Poppins font is licensed under the SIL Open Font License (`LICENSE-Poppins-OFL.txt`).
