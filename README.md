@@ -15,11 +15,18 @@ stashes and player activity, plus a set of PvP and quality-of-life tools.
 🍩 **Tested on DonutSMP.** The economy helpers (shop, spawner selling, orders, auction tools) are made for it.
 *Not affiliated with or endorsed by DonutSMP.*
 
+✅ **Used daily by the developer on DonutSMP with no bans.** This is not a guarantee: anti-cheats change,
+and combat automation is riskier than the finder features.
+
 ## Screenshots
 
 | Base Finder + Base ESP | X-Ray (cage style) |
 |---|---|
 | ![Base Finder and Base ESP marking a hidden storage base](docs/screenshots/base-esp.png) | ![X-Ray showing dug-out rooms and tunnels through stone](docs/screenshots/xray.png) |
+| **Bastion Finder** | **Pro PvP: crystal combo** |
+| ![Bastion Finder outlining a bastion with chests in the Nether](docs/screenshots/bastion-finder.png) | ![Pro PvP placing obsidian and an end crystal next to the target](docs/screenshots/propvp-combo.png) |
+| **Pro PvP: target HUD** | **Auto Totem** |
+| ![Pro PvP target info: health, distance, totems, crystals, obsidian](docs/screenshots/propvp-target.png) | ![Auto Totem refilling the offhand right after a totem pop](docs/screenshots/auto-totem.png) |
 | **ClickGUI** | **Settings** |
 | ![ClickGUI with the Finder module list](docs/screenshots/clickgui.png) | ![Interface settings page](docs/screenshots/settings.png) |
 
