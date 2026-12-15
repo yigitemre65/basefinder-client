@@ -1,5 +1,8 @@
 # BaseFinder Client (BETA)
 
+### ⬇️ [Download basefinder-1.0.0-beta.jar](https://github.com/yigitemre65/basefinder-client/releases/download/v1.0.0-beta/basefinder-1.0.0-beta.jar)
+Minecraft Java 26.3 · Fabric · put the jar into `.minecraft/mods` · all versions: [Releases](https://github.com/yigitemre65/basefinder-client/releases)
+
 > ⚠️ **This is a BETA release.** Expect bugs, unfinished features and breaking changes between versions.
 > Please report problems and ideas in the feedback group:
 > **Telegram: https://t.me/+kpTBOKKk08hkOTFk**
@@ -36,7 +39,8 @@ Open the **ClickGUI** with `Right Shift`. Settings are saved in `config/basefind
 ## Installation
 
 1. Install [Fabric Loader](https://fabricmc.net/) for Minecraft 26.3 and [Fabric API](https://modrinth.com/mod/fabric-api).
-2. Download the BaseFinder jar from the [Releases](../../releases) page (when available) and put it in `.minecraft/mods`.
+2. [Download the jar](https://github.com/yigitemre65/basefinder-client/releases/download/v1.0.0-beta/basefinder-1.0.0-beta.jar)
+   (or pick a version on the [Releases](https://github.com/yigitemre65/basefinder-client/releases) page) and put it in `.minecraft/mods`.
 3. Optional: Sodium is supported.
 
 ## Disclaimer
