@@ -3,12 +3,22 @@
 ### ⬇️ [Download basefinder-1.0.0-beta.jar](https://github.com/yigitemre65/basefinder-client/releases/download/v1.0.0-beta/basefinder-1.0.0-beta.jar)
 Minecraft Java 26.3 · Fabric · put the jar into `.minecraft/mods` · all versions: [Releases](https://github.com/yigitemre65/basefinder-client/releases)
 
+[![VirusTotal: 0/64](https://img.shields.io/badge/VirusTotal-0%2F64%20clean-brightgreen?logo=virustotal)](https://www.virustotal.com/gui/file/c5ac696d35e70c298aa2bee13576ad5e39157ab06a11eb1d1069d80cbe9611d4)
+
 > ⚠️ **This is a BETA release.** Expect bugs, unfinished features and breaking changes between versions.
 > Please report problems and ideas in the feedback group:
 > **Telegram: https://t.me/+kpTBOKKk08hkOTFk**
 
 BaseFinder is a client-side Fabric mod for **Minecraft Java 26.3** (Java 25), focused on finding bases,
 stashes and player activity, plus a set of PvP and quality-of-life tools.
+
+## Screenshots
+
+| Base Finder + Base ESP | X-Ray (cage style) |
+|---|---|
+| ![Base Finder and Base ESP marking a hidden storage base](docs/screenshots/base-esp.png) | ![X-Ray showing dug-out rooms and tunnels through stone](docs/screenshots/xray.png) |
+| **ClickGUI** | **Settings** |
+| ![ClickGUI with the Finder module list](docs/screenshots/clickgui.png) | ![Interface settings page](docs/screenshots/settings.png) |
 
 ## Features (overview)
 
@@ -42,6 +52,21 @@ Open the **ClickGUI** with `Right Shift`. Settings are saved in `config/basefind
 2. [Download the jar](https://github.com/yigitemre65/basefinder-client/releases/download/v1.0.0-beta/basefinder-1.0.0-beta.jar)
    (or pick a version on the [Releases](https://github.com/yigitemre65/basefinder-client/releases) page) and put it in `.minecraft/mods`.
 3. Optional: Sodium is supported.
+
+## Is it safe?
+
+The release jar was scanned on VirusTotal: **0 of 64 antivirus engines flagged it**
+([full report](https://www.virustotal.com/gui/file/c5ac696d35e70c298aa2bee13576ad5e39157ab06a11eb1d1069d80cbe9611d4)).
+
+To check that your download is the official file, compare its SHA-256 hash:
+
+```
+c5ac696d35e70c298aa2bee13576ad5e39157ab06a11eb1d1069d80cbe9611d4  basefinder-1.0.0-beta.jar
+```
+
+On Windows: `certutil -hashfile basefinder-1.0.0-beta.jar SHA256`
+
+Only download the mod from this GitHub page. Jars sent to you in DMs or posted on other sites are not official.
 
 ## Disclaimer
 
