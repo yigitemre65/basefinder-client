@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BaseFinder Client – DonutSMP Base Finder &amp; Stash Finder Mod (Fabric 26.3)</title>
+<meta name="description" content="BaseFinder is a free Fabric client mod for Minecraft Java 26.3 that finds bases, stashes and hidden storage on DonutSMP: Base Finder, Storage ESP, X-Ray, Bastion Finder, Natural Chunks, Auto Totem and Pro PvP.">
+<meta name="keywords" content="DonutSMP base finder, DonutSMP stash finder, Minecraft base finder mod, stash finder mod, Fabric 26.3 client, storage ESP, Minecraft X-Ray mod, bastion finder, DonutSMP client">
+<link rel="canonical" href="https://yigitemre65.github.io/basefinder-client/">
+<meta name="robots" content="index, follow">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="BaseFinder Client – DonutSMP Base &amp; Stash Finder">
+<meta property="og:description" content="Free Fabric mod for Minecraft 26.3: find bases, stashes and hidden storage on DonutSMP.">
+<meta property="og:url" content="https://yigitemre65.github.io/basefinder-client/">
+<meta property="og:image" content="https://yigitemre65.github.io/basefinder-client/screenshots/base-esp.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "BaseFinder Client",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Windows, macOS, Linux (Minecraft Java Edition 26.3, Fabric)",
+  "softwareVersion": "1.0.0-beta",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "downloadUrl": "https://github.com/yigitemre65/basefinder-client/releases/download/v1.0.0-beta/basefinder-1.0.0-beta.jar",
+  "url": "https://yigitemre65.github.io/basefinder-client/",
+  "image": "https://yigitemre65.github.io/basefinder-client/screenshots/base-esp.png",
+  "description": "Fabric client mod for Minecraft Java 26.3 focused on finding bases, stashes and player activity on DonutSMP."
+}
+</script>
+
+<style>
+  :root {
+    --bg: #0f1115; --panel: #171a21; --line: #262b36; --text: #e7e9ee; --muted: #9aa3b2;
+    --accent: #4ade80; --accent-dark: #16a34a; --warn: #fbbf24;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 64px 0 40px; text-align: center; border-bottom: 1px solid var(--line);
+           background: radial-gradient(ellipse at top, #1b2a1f 0%, var(--bg) 70%); }
+  .badge { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .04em;
+           color: var(--warn); border: 1px solid #5a4614; background: #2a2210; padding: 3px 10px; border-radius: 999px; }
+  h1 { font-size: clamp(32px, 5vw, 52px); margin: 16px 0 8px; line-height: 1.1; }
+  .lead { font-size: 19px; color: var(--muted); max-width: 680px; margin: 0 auto 28px; }
+  .buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 13px 22px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+  .btn.primary { background: var(--accent); color: #06210f; }
+  .btn.primary:hover { background: #6ee7a0; }
+  .btn.ghost { border: 1px solid var(--line); color: var(--text); background: var(--panel); }
+  .btn.ghost:hover { border-color: #3a4150; }
+  .meta { margin-top: 14px; font-size: 14px; color: var(--muted); }
+  section { padding: 48px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 28px; margin: 0 0 20px; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  figure img { display: block; width: 100%; height: auto; }
+  figcaption { padding: 10px 14px; font-size: 14px; color: var(--muted); }
+  figcaption b { color: var(--text); }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
+  .card h3 { margin: 0 0 10px; font-size: 18px; }
+  .card ul { margin: 0; padding-left: 18px; color: var(--muted); }
+  .card li { margin: 4px 0; }
+  .card li b { color: var(--text); font-weight: 600; }
+  ol.steps { padding-left: 22px; }
+  ol.steps li { margin: 8px 0; }
+  code { background: #0b0d11; border: 1px solid var(--line); padding: 1px 6px; border-radius: 5px; font-size: 14px; }
+  pre { background: #0b0d11; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px;
+        overflow-x: auto; font-size: 13px; }
+  .note { border-left: 3px solid var(--warn); background: #1d1a10; padding: 12px 16px; border-radius: 6px; color: #e9dfc2; }
+  footer { padding: 32px 0 48px; font-size: 14px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="badge">BETA · v1.0.0-beta</span>
+    <h1>BaseFinder Client</h1>
+    <p class="lead">A free Fabric mod for <b>Minecraft Java 26.3</b> that finds <b>bases, stashes and hidden storage on DonutSMP</b>,
+      with ESP, X-Ray, bastion finding and a full PvP toolkit.</p>
+    <div class="buttons">
+      <a class="btn primary" href="https://github.com/yigitemre65/basefinder-client/releases/download/v1.0.0-beta/basefinder-1.0.0-beta.jar">⬇ Download basefinder-1.0.0-beta.jar</a>
+      <a class="btn ghost" href="https://github.com/yigitemre65/basefinder-client">View on GitHub</a>
+      <a class="btn ghost" href="https://t.me/+kpTBOKKk08hkOTFk">Telegram group</a>
+    </div>
+    <p class="meta">Minecraft Java 26.3 · Fabric Loader + Fabric API · VirusTotal 0/64 clean ·
+      <a href="https://github.com/yigitemre65/basefinder-client/releases">all releases</a></p>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>Screenshots</h2>
+    <div class="shots">
+      <figure><img src="screenshots/base-esp.png" alt="DonutSMP base finder: Base ESP marking a hidden storage base" loading="lazy">
+        <figcaption><b>Base Finder + Base ESP</b>: hidden storage bases highlighted through walls</figcaption></figure>
+      <figure><img src="screenshots/xray.png" alt="Minecraft X-Ray mod showing dug-out rooms and tunnels" loading="lazy">
+        <figcaption><b>X-Ray</b>: dug rooms and tunnels visible through stone</figcaption></figure>
+      <figure><img src="screenshots/bastion-finder.png" alt="Bastion Finder outlining a bastion with chests in the Nether" loading="lazy">
+        <figcaption><b>Bastion Finder</b>: bastions and their chests, remembered per world</figcaption></figure>
+      <figure><img src="screenshots/propvp-combo.png" alt="Pro PvP placing obsidian and an end crystal" loading="lazy">
+        <figcaption><b>Pro PvP</b>: sword + crystal combo on one key</figcaption></figure>
+      <figure><img src="screenshots/auto-totem.png" alt="Auto Totem refilling the offhand after a totem pop" loading="lazy">
+        <figcaption><b>Auto Totem</b>: offhand refilled right after a pop</figcaption></figure>
+      <figure><img src="screenshots/clickgui.png" alt="BaseFinder ClickGUI with the Finder module list" loading="lazy">
+        <figcaption><b>ClickGUI</b>: open with Right Shift</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Features</h2>
+    <div class="cols">
+      <div class="card">
+        <h3>🔎 Base &amp; stash finding</h3>
+        <ul>
+          <li><b>Base Finder</b>: scores player traces (storage, shulkers, ender chests, hoppers, beds, farms, hidden light) and remembers every site</li>
+          <li><b>Base Map</b>: top-down map of found sites and scanned area</li>
+          <li><b>Storage / Base / Block / Item / Entity ESP</b></li>
+          <li><b>Tunnel ESP</b>, <b>Hole ESP</b>, <b>Light Finder</b>, <b>Player Chunks</b>, <b>F3 Radar</b></li>
+          <li><b>Natural Chunks</b>: untouched vs. modified chunks while flying</li>
+          <li><b>Special Chunks</b>: growth traces of long player presence</li>
+          <li><b>Bastion Finder</b>, <b>Ancient Debris Finder</b>, <b>Ore Sim</b></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>⚔️ PvP</h3>
+        <ul>
+          <li><b>Pro PvP</b>: totem, crystals, obsidian, sword combo, gapple on one held key</li>
+          <li><b>Auto Totem</b>, <b>Predict Double Hand</b></li>
+          <li><b>Crystal Macro</b>, <b>Auto Crystal</b>, <b>Anchor Macro</b></li>
+          <li><b>TriggerBot</b>, <b>AimAssist</b>, <b>Hitboxes</b>, <b>Jump Reset</b></li>
+          <li><b>Pearl Chase</b>, <b>Key Pearl</b>, <b>Auto Mace</b>, <b>Shield Breaker</b></li>
+          <li><b>Target HUD</b>, <b>Friends / Teams</b></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🛠 Utilities</h3>
+        <ul>
+          <li><b>DonutSMP helpers</b>: shop, spawner sell, orders, auction tools</li>
+          <li><b>X-Ray</b> (cage style), <b>Fullbright</b>, <b>Freecam</b>, <b>Free Look</b>, <b>Zoom</b>, <b>No Fog</b></li>
+          <li><b>Auto Tpa</b>, <b>Staff Alert</b>, <b>Waypoints</b>, <b>Printer</b></li>
+          <li>HUD widgets: coordinates, stats, keybinds, notifications</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How to install</h2>
+    <ol class="steps">
+      <li>Install <a href="https://fabricmc.net/">Fabric Loader</a> for Minecraft 26.3 and <a href="https://modrinth.com/mod/fabric-api">Fabric API</a>.</li>
+      <li><a href="https://github.com/yigitemre65/basefinder-client/releases/download/v1.0.0-beta/basefinder-1.0.0-beta.jar">Download the jar</a> and put it in <code>.minecraft/mods</code>.</li>
+      <li>Start the game and press <code>Right Shift</code> to open the ClickGUI. Sodium is supported.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Is it safe?</h2>
+    <p>The release jar was scanned on VirusTotal: <b>0 of 64 engines flagged it</b>
+      (<a href="https://www.virustotal.com/gui/file/c5ac696d35e70c298aa2bee13576ad5e39157ab06a11eb1d1069d80cbe9611d4">full report</a>).
+      Check that your download is the official file by comparing its SHA-256 hash:</p>
+    <pre>c5ac696d35e70c298aa2bee13576ad5e39157ab06a11eb1d1069d80cbe9611d4  basefinder-1.0.0-beta.jar</pre>
+    <p>On Windows: <code>certutil -hashfile basefinder-1.0.0-beta.jar SHA256</code></p>
+    <p>Only download from this page or the GitHub repository. Jars sent in DMs or posted on other sites are not official.</p>
+    <p class="note">Many servers, including DonutSMP, forbid X-Ray, ESP and combat automation. Using these features can get you banned.
+      You use this mod at your own risk. BaseFinder is not affiliated with or endorsed by DonutSMP or Mojang.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    BaseFinder Client · <a href="https://github.com/yigitemre65/basefinder-client">GitHub</a> ·
+    <a href="https://t.me/+kpTBOKKk08hkOTFk">Telegram</a> · All rights reserved.
+  </div>
+</footer>
+
+</body>
+</html>

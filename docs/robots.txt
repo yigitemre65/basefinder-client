@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yigitemre65.github.io/basefinder-client/sitemap.xml
