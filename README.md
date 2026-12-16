@@ -3,6 +3,8 @@
 ### ⬇️ [Download basefinder-1.0.0-beta.jar](https://github.com/yigitemre65/basefinder-client/releases/download/v1.0.0-beta/basefinder-1.0.0-beta.jar)
 Minecraft Java 26.3 · Fabric · put the jar into `.minecraft/mods` · all versions: [Releases](https://github.com/yigitemre65/basefinder-client/releases)
 
+🌐 **Website:** [yigitemre65.github.io/basefinder-client](https://yigitemre65.github.io/basefinder-client/) – DonutSMP base finder & stash finder mod for Fabric 26.3
+
 [![VirusTotal: 0/64](https://img.shields.io/badge/VirusTotal-0%2F64%20clean-brightgreen?logo=virustotal)](https://www.virustotal.com/gui/file/c5ac696d35e70c298aa2bee13576ad5e39157ab06a11eb1d1069d80cbe9611d4)
 
 > ⚠️ **This is a BETA release.** Expect bugs, unfinished features and breaking changes between versions.
