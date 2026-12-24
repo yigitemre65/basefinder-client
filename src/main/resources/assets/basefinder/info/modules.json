@@ -1,0 +1,402 @@
+{
+	"basefinder": {
+		"tr": "Sunucunun gönderdiği chunk'ları tarar ve oyuncu izlerini arar: sandık, fıçı, shulker, huni, ender sandığı, yatak, işaret feneri, spawner, redstone ve tarla. Komşu chunk'lardaki izler tek yer olarak birleştirilir ve puanlanır; puana göre kamp, base ya da büyük base denir. Bulunan yerler çerçeveyle gösterilir, dünya başına hafızaya kaydedilir.\nBilgi anahtarları bilginin nerede yazacağını seçer; her biri ayrı açılır: sol üst liste, base'in üstündeki yazı ve base'e bakınca açılan, puanın hangi bloklardan geldiğini yazan kart. Yeni base bildiriminde ekran kartı, sohbet mesajı ve ses de ayrı ayrı açılıp kapanır; kartın yeri ve süresi ile en az puan ayrıca ayarlanır. Çok sonuç çıkıyorsa Min. base puanı ayarını yükselt. Sunucunun göndermediği ya da gizlediği blokları göremez.",
+		"en": "Scans the chunks the server sends and looks for player traces: chests, barrels, shulkers, hoppers, ender chests, beds, beacons, spawners, redstone and farms. Traces in neighbouring chunks are merged into one site and scored; the score decides between camp, base and large base. Sites are shown with frames and remembered per world.\nThe Info switches pick where the details appear, each on its own: the list in the top left, a label on the base, and a card that opens when you look at the base and shows which blocks the score came from. The card, chat message and sound of the new base alert also have their own switches; card position, time and minimum score can be set too. If you get too many results, raise the minimum base score. It cannot see blocks the server does not send or hides."
+	},
+	"blockesp": {
+		"tr": "Seçtiğin blokları duvar arkasından renkli kutuyla gösterir. Base Finder'dan farkı puan vermemesi: listede ne varsa yalnızca onu arar. Renk, bloğun türüne göre seçilir.\nListeyi Bloklar ayarından ya da /blockesp add, remove, list ve clear komutlarıyla düzenle. Taş gibi çok yaygın bloklar ekleme: chunk başına ve ekranda gösterilen kutu sayısı sınırlıdır.",
+		"en": "Shows the blocks you pick through walls with coloured boxes. Unlike Base Finder it does not score anything: it only looks for what is on the list. The colour depends on the block type.\nEdit the list in the Blocks setting or with /blockesp add, remove, list and clear. Avoid very common blocks such as stone: the number of boxes per chunk and on screen is limited."
+	},
+	"autortp": {
+		"tr": "RTP komutunu senin yerine gönderir, ışınlanınca vardığı yeri tarar, bir şey yoksa komutu tekrarlar. Base Finder'ın verdiği puan sınırı geçerse ya da seçtiğin bloklardan biri görünürse durur, bildirim ve sesle haber verir. Arkada kalan yerin blokları sayılmaz.\nCanın sınırın altına düşerse, komut üst üste 3 kez ışınlamazsa ya da ışınlanma sınırına gelirse kendini kapatır. Karakteri yürütmez, blok kırmaz. Sunucular otomasyonu yasaklayabilir ve ban verebilir: önce kurallara bak.",
+		"en": "Sends the RTP command for you, scans the place you land in and repeats if nothing is there. It stops with a notification and a sound when Base Finder's score passes your limit or one of your chosen blocks shows up. Blocks from the place you just left are not counted.\nIt turns itself off when your health drops below the limit, when the command fails to teleport you 3 times in a row, or when it reaches the teleport limit. It does not walk or break blocks. Servers may forbid automation and ban for it: check the rules first."
+	},
+	"entityesp": {
+		"tr": "Çevrendeki canlıları duvar arkasından kutuyla gösterir. Oyuncu, köylü, zombi köylü, Wither, Wither iskeleti, düşman mob ve hayvan grupları ayrı ayrı açılır ve ayrı renktedir. İsim, mesafe, can çubuğu ve eldeki eşya da yazılabilir.\nBilgi, sunucunun zaten gönderdiği canlılardan gelir; sunucunun göndermediği uzaktaki canlılar görünmez.",
+		"en": "Shows nearby entities through walls with boxes. Players, villagers, zombie villagers, the Wither, wither skeletons, hostile mobs and animals are separate groups with their own colours. Names, distance, a health bar and held items can be shown too.\nThe data comes from entities the server already sends; distant ones it does not send stay invisible."
+	},
+	"itemesp": {
+		"tr": "Yere düşmüş eşyaları duvar arkasından kutuyla gösterir. Kutunun rengi eşyanın nadirliğinden gelir, istersen adı ve adedi de yazılır.\nKalabalık yerlerde En düşük nadirlik ayarını ya da ad filtresini kullan: filtreye virgülle ayırarak birden çok kelime yazabilirsin.",
+		"en": "Shows dropped items through walls with boxes. The box colour comes from the item's rarity, and the name and count can be shown too.\nIn crowded places use the minimum rarity setting or the name filter, which accepts several words separated by commas."
+	},
+	"playeralert": {
+		"tr": "Sunucunun canlıları gönderdiği mesafeye başka bir oyuncu girince haber verir ve yakındakileri uzaklık ve yönleriyle HUD'da listeler. Sekme listesinde olmayan sahte oyuncular (NPC) sayılmaz.\nKazı yaparken ya da AFK'dayken işe yarar. Tamamen gizlenmiş oyuncuları göremez.",
+		"en": "Alerts you when another player enters the range in which the server sends entities, and lists nearby players on the HUD with distance and direction. Fake players (NPCs) that are not in the tab list are ignored.\nUseful while mining or AFK. It cannot see fully vanished players."
+	},
+	"tunnelesp": {
+		"tr": "Aşağı doğru kazılmış dar kuyuları bulup işaretler. Gizli base'leri çoğu zaman sandık değil, oraya inen kuyu ele verir.\nEn kısa kuyu ayarı kaç bloktan kısa kuyuların atlanacağını belirler. Sunucu yer altını gizliyorsa kuyunun gizlenen kısmı görünmez.",
+		"en": "Finds and marks narrow shafts dug downwards. Hidden bases are often given away by the shaft leading to them, not by the chests.\nThe shortest shaft setting decides how short a shaft is ignored. If the server hides the underground, the hidden part of a shaft cannot be seen."
+	},
+	"baseesp": {
+		"tr": "Yalnızca depoya odaklanır: varsayılan olarak Y 0 altındaki sandık, fıçı, shulker, huni ve dağıtıcıları yakınlıklarına göre kümeler. Her kümeye çerçeve ve üstünde mesafe, durum, puan ve içerik özeti yazan bir kart koyar.\nBaktığın kart büyür. Görülen depolar, sunucu sen yaklaşınca gizlese bile uzaklaşana kadar akılda tutulur. Kalıcı kayıt yapmaz.",
+		"en": "Focuses on storage only: by default it groups chests, barrels, shulkers, hoppers and dispensers below Y 0 by how close they are. Each group gets a frame and a card with distance, status, score and a content summary.\nThe card you look at grows. Storage it has seen is remembered until you move away, even if the server hides it when you come close. Nothing is saved permanently."
+	},
+	"storageesp": {
+		"tr": "Menzildeki bütün depo bloklarını türüne göre ayrı renkte kutularla gösterir: sandık, fıçı, shulker, ender sandığı, huni, fırın, dağıtıcı. Puanlama ya da kümeleme yapmaz.\nHangi türlerin görüneceğini ayarlardan seçersin. Bloklar tek tek gezilmez, chunk'ın hazır listesi okunur; bu yüzden hafiftir.",
+		"en": "Shows every storage block in range with a colour per type: chests, barrels, shulkers, ender chests, hoppers, furnaces and dispensers. It does not score or group.\nChoose the visible types in the settings. It reads the chunk's ready-made list instead of checking every block, so it is light."
+	},
+	"bastion": {
+		"tr": "Yalnızca Nether'da çalışır. Yüklü chunk'lardaki cilalı karataş tuğla yığınlarından bastionları tanır, çerçeveler ve sandıklarını ayrı renkte gösterir.\nBulunan bastionlar dünya başına kaydedilir; aynı yere dönünce panelde eski ya da yeni olduğu yazar.",
+		"en": "Works only in the Nether. It recognises bastions from piles of polished blackstone bricks in loaded chunks, frames them and shows their chests in a separate colour.\nFound bastions are saved per world; when you come back, the panel says whether it is old or new."
+	},
+	"signals": {
+		"tr": "Blokları gizleyen sunucularda iki dolaylı işaretle base arar. Birincisi, yer altında doğal olarak bulunmayan varlıklar: köylü, eşya çerçevesi, zırh askılığı, hayvan, vagon. İkincisi, piston, sandık ve kapı gibi başka oyuncuların çıkardığı sesler.\nİzler kümelenip çerçevelenir; ayrıntıyı görmek için çerçeveye bak. Sesler ayarladığın süre kadar tutulur, dosyaya kaydedilmez.",
+		"en": "Looks for bases with two indirect signs on servers that hide blocks. First, entities that do not occur naturally underground: villagers, item frames, armor stands, animals, minecarts. Second, sounds made by other players, such as pistons, chests and doors.\nTraces are grouped and framed; look at a frame for details. Sounds are kept for the time you set and are not saved to disk."
+	},
+	"debrisfinder": {
+		"tr": "Yalnızca Nether'da çalışır. Sunucunun gönderdiği her antik kalıntıyı anında işaretler ve oturum boyunca hatırlar. Kazarken açığa çıkan kalıntı da hemen yakalanır.\nAyrıca kalıntının en yoğun olduğu katı ve tünellerin arasında bırakılacak en verimli boşluğu gösterir. Sunucunun gizlediği gömülü kalıntının yerini bilemez.",
+		"en": "Works only in the Nether. It marks every ancient debris the server sends right away and remembers it for the session. Debris uncovered while you mine is caught immediately.\nIt also shows the layer where debris is most common and the most efficient spacing between tunnels. It cannot know where buried debris is if the server hides it."
+	},
+	"specialchunks": {
+		"tr": "Bir oyuncunun yakınında uzun süre yüklü kalmış chunk'ları büyüme izlerinden bulur: tam büyümüş kelp, ametist, sarmaşık, şeker kamışı, kaktüs, ballı arı yuvası ve benzerleri. Bu bitkiler yalnızca chunk yüklüyken büyür.\nChunk, izin rengiyle işaretlenir; HUD'da örnek sayısı ve tahmini süre yazar. Senin yanında geçen süre ayıklanmaya çalışılır. Tek iz yanıltabilir: kesinlik istiyorsan Hassasiyet ayarını artır.",
+		"en": "Finds chunks that stayed loaded near a player for a long time by their growth traces: fully grown kelp, amethyst, vines, sugar cane, cactus, bee nests with honey and similar. These only grow while the chunk is loaded.\nThe chunk is marked in the colour of the trace, and the HUD shows sample counts and an estimated time. It tries to exclude time you spent there yourself. One trace can be misleading: raise the sensitivity setting to require more."
+	},
+	"basemap": {
+		"tr": "Base Finder'ın bulup hatırladığı bütün yerleri kuşbakışı haritada açar. Taranan alanları ve henüz bakılmamış av önerilerini de gösterir.\nAçık kalan bir durumu yoktur: tuşuna basınca harita açılır, modül hemen kapanır. Haritanın dolması için Base Finder açık gezmek gerekir.",
+		"en": "Opens a top-down map of every site Base Finder has found and remembered. It also shows scanned areas and suggested places you have not checked yet.\nIt has no lasting on state: pressing its key opens the map and the module turns off at once. Travel with Base Finder on to fill the map."
+	},
+	"suspiciousesp": {
+		"tr": "Oyuncu işine benzeyen tek tek işaretleri gösterir: yan yatmış deepslate, Y 8 üstündeki deepslate, tam büyümüş kelp, uzun sarmaşıklar, gezgin tüccar, köylü, lama ve yağmacılar. Deepslate yalnızca havaya ya da suya açıksa sayılır, çünkü sunucular gömülü yere sahte blok koyabilir.\nBunlar kanıt değil ipucudur; birkaçı bir aradaysa bakmaya değer. Ametist zayıf bir iz olduğu için kapalı gelir.",
+		"en": "Shows individual signs that look like player activity: sideways deepslate, deepslate above Y 8, fully grown kelp, long vines, wandering traders, villagers, llamas and pillagers. Deepslate only counts when it touches air or water, because servers can send fake buried blocks.\nThese are hints, not proof; several together are worth a look. Amethyst is a weak sign, so it is off by default."
+	},
+	"lightfinder": {
+		"tr": "Yer altındaki yapay ışıkları işaretler: meşale, fener, ışık taşı, kızıltaş lambası, mum. Lav, parlayan liken ve mağara sarmaşığı gibi doğal ışıklar sayılmaz.\nYüzeydeki köyler sonucu doldurmasın diye yalnızca seçtiğin Y seviyesinin altına bakar.",
+		"en": "Marks artificial light underground: torches, lanterns, glowstone, redstone lamps and candles. Natural light such as lava, glow lichen and cave vines is ignored.\nIt only looks below the Y level you choose, so surface villages do not flood the results."
+	},
+	"playerchunks": {
+		"tr": "Başka oyuncuların bulunduğu chunk'ları parlak, son dakikalarda geçtiklerini giderek solan çerçeveyle gösterir. Üstünde oyuncunun adı yazar.\nHatırlama süresini ayarlayabilir, arkadaşlarını atlayabilirsin. Yalnızca sunucunun sana gönderdiği oyuncular görülür; boyut değişince kayıt silinir.",
+		"en": "Frames chunks where other players are in a bright colour, and chunks they passed through in the last minutes in a fading one. The player's name is shown above.\nYou can set how long it remembers and skip friends. Only players the server sends you are seen; the record is cleared when you change dimension."
+	},
+	"oresim": {
+		"tr": "Dünyanın seed'ini biliyorsan cevherlerin nerede oluşacağını hesaplar. Sunucunun sakladığı cevherler de çıkar, çünkü bilgi sunucudan değil oyunun dünya üretiminden gelir. Kazılmış yerler gösterilmez.\nTam seed gerekir. Sunucu seed'ini paylaşmıyorsa ya da özel dünya üretimi kullanıyorsa sonuç tutmaz.",
+		"en": "If you know the world seed, it calculates where ores generate. Ores hidden by the server show up too, because the data comes from the game's world generation, not from the server. Places already mined are not shown.\nIt needs the full seed. If the server does not share its seed or uses custom world generation, the results will be wrong."
+	},
+	"f3radar": {
+		"tr": "F3 pasta grafiği yakında sandık, shulker ya da spawner olduğunu yüzde olarak belli eder ama yerini söylemez. Bu modül aynı listeyi doğrudan okur; sayısını, en yakınının uzaklığını, yönünü ve koordinatını yazar.\nBlok taramadığı için çok hafiftir. Sunucu bu listeyi göndermiyorsa boş kalır.",
+		"en": "The F3 pie chart hints that chests, shulkers or spawners are nearby as a percentage, but not where. This module reads the same list directly and shows the count plus the distance, direction and coordinates of the nearest one.\nIt does not scan blocks, so it is very light. If the server does not send this list, it stays empty."
+	},
+	"naturalchunks": {
+		"tr": "Gelen her chunk'ı inceleyip yüzeyine renkli bir kare çizer: yeşil doğal, kırmızı oyuncu eli değmiş, sarı zayıf iz, gri köy ya da maden gibi doğal yapı. Elytra ile uçarken bir bölgeye uğranmış mı diye bakmak için iyidir.\nVarsayılan olarak yalnızca yeşil ve kırmızı gösterilir. Sunucu derinleri gizliyorsa oradaki kazılar bilinemez; bu yüzden yeşil kesin temiz demek değildir.",
+		"en": "Checks every chunk that arrives and draws a coloured square on its surface: green for natural, red for changed by players, yellow for weak traces, grey for natural structures such as villages or mineshafts. Good for seeing whether an area was visited while flying with an elytra.\nOnly green and red are shown by default. If the server hides deep layers, digging there cannot be known, so green does not guarantee untouched."
+	},
+	"xray": {
+		"tr": "Taş, deepslate ve toprak gibi dolu blokları içi boş kafes olarak çizer. Arazi saydamlaşır; mağara, tünel ve odalar tel kafes gibi görünür, cevher ve değerli bloklar normal çizilir.\nİstersen kazılmış görünen boşluklar kutuyla da işaretlenir. Yalnızca sunucunun gönderdiği gerçek blokları gösterir. Şu an dört yanı kapalı cevherler çizilmeyebilir.",
+		"en": "Draws solid blocks such as stone, deepslate and dirt as hollow cages. Terrain becomes see-through; caves, tunnels and rooms look like wireframes, while ores and valuable blocks are drawn normally.\nSpaces that look dug out can also be boxed. It only shows real blocks the server sends. For now, ores enclosed on every side may not be drawn."
+	},
+	"fullbright": {
+		"tr": "Her yeri tam aydınlık gösterir. Dünyanın gerçek ışığını değiştirmez, yalnızca ekrana çizilen parlaklığı yükseltir; mob doğması bundan etkilenmez.\nParlaklık ayarıyla etkisini azaltabilirsin.",
+		"en": "Shows everything fully lit. It does not change the real light in the world, only the brightness drawn on your screen, so mob spawning is not affected.\nLower the brightness setting for a weaker effect."
+	},
+	"freecam": {
+		"tr": "Kamerayı karakterinden ayırıp serbestçe uçurur: WASD ile git, Boşluk ile yüksel, Shift ile alçal, Ctrl ile hızlan. Karakterin olduğu yerde kalır ve sunucuya hareket gönderilmez.\nSol tıkla kazmaya devam et açıksa karakterin baktığı bloğu kazmayı sürdürür. Karakterin savunmasız kalır; tehlikeli yerde kullanma.",
+		"en": "Detaches the camera from your character and lets it fly: WASD to move, Space to go up, Shift to go down, Ctrl to speed up. Your character stays in place and no movement is sent to the server.\nWith the keep mining setting on, your character keeps mining the block it is looking at. Your character is still vulnerable, so do not use it in dangerous places."
+	},
+	"freelook": {
+		"tr": "Tuşu basılı tutunca kamera karakterin çevresinde döner, karakterin baktığı ve yürüdüğü yön değişmez. Koşarken arkana bakmak için kullanışlıdır.\nBırakınca eski kamera görünümüne döner; istersen tuşu aç/kapat gibi de kullanabilirsin.",
+		"en": "While you hold the key, the camera turns around your character without changing where it looks or walks. Handy for looking behind you while running.\nReleasing the key restores the previous camera; it can also work as a toggle."
+	},
+	"zoom": {
+		"tr": "Tuşa basılı tutunca (varsayılan C) görüş açısını daraltarak yakınlaştırır; dürbün gerekmez.\nYakınlaştırma katını ve yumuşak geçişi ayarlardan değiştir. Modülün kendi tuşu özelliği açıp kapatır, yakınlaştırma tuşu ayrıdır.",
+		"en": "Zooms in by narrowing the field of view while you hold the key (C by default); no spyglass needed.\nChange the zoom factor and smooth transition in the settings. The module's own key turns the feature on or off; the zoom key is separate."
+	},
+	"nofog": {
+		"tr": "Nether sisini, istersen lav ve su içindeki bulanıklığı kaldırır; böylece çizim mesafesine kadar görürsün.\nÇizim mesafesinin ucundaki sis ile körlük ve karanlık etkileri kalır.",
+		"en": "Removes Nether fog and, if you want, the blur inside lava and water, so you can see up to your render distance.\nThe fog at the edge of the render distance and the blindness and darkness effects stay."
+	},
+	"espstyle": {
+		"tr": "Bütün ESP kutularının ve çizgilerinin görünümünü tek yerden ayarlar: saydamlık, dolgu, kalınlık ve renk canlılığı.\nUzaktaki ve bakmadığın yerdeki çizimleri soluklaştırarak ekran kalabalığını azaltır. Kapatırsan çizimler tam parlak görünür.",
+		"en": "Controls the look of all ESP boxes and lines in one place: opacity, fill, thickness and colour strength.\nIt reduces clutter by fading things that are far away or outside where you look. Turn it off to draw everything at full brightness."
+	},
+	"modulelist": {
+		"tr": "Açık modülleri ekranın bir köşesinde listeler; neyin açık kaldığını bir bakışta görürsün.\nKöşeyi, sıralamayı, rengi ve arka planı ayarlayabilirsin.",
+		"en": "Lists the enabled modules in a corner of the screen, so you can see at a glance what is on.\nYou can set the corner, order, colour and background."
+	},
+	"coords": {
+		"tr": "Koordinatlarını sağ üstte küçük bir panelde yazar. İstersen Nether ya da Overworld karşılığını, baktığın yönü ve FPS'i de ekler.\nYayın yapıyorsan koordinatları gizlemek için Yayıncı Modu'nu kullan.",
+		"en": "Shows your coordinates in a small panel at the top right. It can add the matching Nether or Overworld position, your facing direction and FPS.\nIf you stream, use Streamer Mode to hide coordinates."
+	},
+	"trajectories": {
+		"tr": "Elindeki yay, arbalet, mızrak, inci, kartopu ya da iksirin gideceği yolu ve düşeceği noktayı çizer. Oyunun kendi fizik kuralları (hız, yer çekimi, hava direnci) tek tek hesaplanır.\nAtıştaki küçük rastgele sapma ile su içindeki yavaşlama hesaba katılmaz.",
+		"en": "Draws the path and landing point of the bow, crossbow, trident, pearl, snowball or potion you hold. The game's own physics (speed, gravity, drag) are calculated step by step.\nThe small random spread of a throw and the slowdown in water are not included."
+	},
+	"waypoints": {
+		"tr": "Kaydettiğin yerleri dünyada işaretler ve HUD'da yönüyle listeler. Noktalar dünya ve boyut başına dosyada tutulur. /wp add isim ile eklenir.\nÖlünce ölüm noktan kendiliğinden kaydedilir. Elle koordinat girdiğin noktalara (/wp at) yaklaşınca sesli haber verir.",
+		"en": "Marks saved places in the world and lists them on the HUD with direction. Points are stored per world and dimension. Add one with /wp add name.\nYour death point is saved automatically. Points entered by coordinates (/wp at) alert you with a sound when you get close."
+	},
+	"homemarker": {
+		"tr": "Kurduğun home'u ışınla ve çevresindeki chunk alanıyla gösterir. Sunucu home'un yerini söylemediği için /sethome komutun izlenir ve sunucu onaylarsa bulunduğun yer kaydedilir; /delhome kaydı siler.\nModül kapalıyken de kayıt sürer. Mod yokken kurulan home'lar bilinmez.",
+		"en": "Shows the home you set with a beam and the chunk area around it. The server does not tell where a home is, so your /sethome command is watched and your position is saved once the server confirms; /delhome removes it.\nRecording works even while the module is off. Homes set without the mod are unknown."
+	},
+	"regionmap": {
+		"tr": "DonutSMP'nin overworld haritasını 81 kareye bölünmüş olarak gösterir, bulunduğun kareyi ve sunucu bölgesini (EU Central, NA East gibi) işaretler. Bölge ping'ini etkiler.\nHarita bir tanıtım videosundan alınmıştır; sunucu düzeni değiştirirse yanlış kalabilir.",
+		"en": "Shows the DonutSMP overworld map split into 81 squares and marks your square and server region (such as EU Central or NA East). The region affects your ping.\nThe map was taken from a showcase video, so it may be outdated if the server changes its layout."
+	},
+	"farmoptimizer": {
+		"tr": "Büyük farmların yanında FPS'i artırmak için yerdeki eşya, XP küresi, düşen blok, TNT ve piston hareketi gibi şeyleri çizmez, aynı sesin tekrarını keser. İstersen kızıltaş parçalarını da gizler.\nYalnızca senin ekranını ve sesini etkiler; farm aynı şekilde çalışır.",
+		"en": "Improves FPS near big farms by not drawing dropped items, XP orbs, falling blocks, TNT and piston movement, and by cutting repeated sounds. It can hide redstone parts too.\nIt only affects your screen and sound; the farm works the same."
+	},
+	"renderoptimizer": {
+		"tr": "Uzaktaki varlıkları, sandıkları ve tabelaları çizmeyerek her yerde FPS kazandırır. İstersen zırh askılarını, eşya çerçevelerini ve parçacıkları da kapatır.\nOyuncular mesafe sınırına girmez, yaklaşan biri hep görünür.",
+		"en": "Gains FPS everywhere by not drawing distant entities, chests and signs. It can also hide armor stands, item frames and particles.\nPlayers are exempt from the distance limit, so anyone approaching stays visible."
+	},
+	"statshud": {
+		"tr": "Sol üstte FPS, ping ve sunucu TPS kutularını gösterir. Renk yeşilden kırmızıya döndükçe değer kötüdür.\nTPS 20'den düşükse yavaşlayan sunucudur, bilgisayarın değil.",
+		"en": "Shows FPS, ping and server TPS boxes at the top left. The colour goes from green to red as the value gets worse.\nIf TPS is below 20, the server is slow, not your computer."
+	},
+	"statusbars": {
+		"tr": "Kalp, açlık, zırh, hava ve XP simgelerinin yerine hotbar'ın üstünde sayılı çubuklar koyar. Altın elmadan gelen ek can yanında artı olarak yazar.\nHava çubuğu yalnızca su altında çıkar. Yaratıcı modda gösterilmez.",
+		"en": "Replaces the heart, hunger, armor, air and XP icons with numbered bars above the hotbar. Extra health from golden apples is written next to it with a plus.\nThe air bar appears only under water. It is hidden in creative mode."
+	},
+	"namehider": {
+		"tr": "Kendi kullanıcı adını sohbet, sekme listesi ve isim etiketleri dahil ekrandaki her yazıda takma adla değiştirir.\nYalnızca senin ekranın değişir: diğer oyuncular gerçek adını görmeye devam eder. Koordinatları gizlemez.",
+		"en": "Replaces your username with an alias in every text on screen, including chat, the tab list and name tags.\nOnly your screen changes: other players still see your real name. It does not hide coordinates."
+	},
+	"keybindlist": {
+		"tr": "Tuş atanmış modülleri tuşlarıyla küçük bir panelde listeler; açık olanlar vurgu renginde görünür.\nTuş atamalarını menüdeki Tuşlar sayfasından değiştirebilirsin.",
+		"en": "Lists modules that have a key in a small panel; enabled ones are highlighted.\nChange key bindings on the Keybinds page of the menu."
+	},
+	"watermark": {
+		"tr": "Ekranın üst ortasında modun adını, FPS'i, ping'i ve saati gösteren ince bir şerit çizer.\nHer parçayı ayrı ayrı kapatabilirsin. Oynanışa etkisi yoktur.",
+		"en": "Draws a thin strip at the top centre with the mod name, FPS, ping and time.\nEach part can be turned off. It has no effect on gameplay."
+	},
+	"livecount": {
+		"tr": "Çevrendeki canlıları gruplara ve türlere göre sayar. Aynı türden çok sayıda canlı varsa haber verir: hayvan çiftliği ya da köylü salonu çoğu zaman oyuncu yapımıdır.\nYalnızca sunucunun gönderdiği yakın canlılar sayılır. Uyarı sayısını ayarlardan değiştirebilirsin.",
+		"en": "Counts nearby entities by group and type. It alerts you when there are many of one type: animal farms and villager halls are usually built by players.\nOnly nearby entities sent by the server are counted. You can change the alert count in the settings."
+	},
+	"targethud": {
+		"tr": "Son vurduğun hedefin adını, canını, zırhını, uzaklığını ve elindeki eşyayı küçük bir kartta gösterir. İstersen baktığın oyuncu için de çıkar.\nKart birkaç saniye sonra kaybolur. Yerini HUD düzenleyiciden değiştirebilirsin.",
+		"en": "Shows the name, health, armor, distance and held item of the last target you hit in a small card. It can also appear for the player you look at.\nThe card disappears after a few seconds. Move it with the HUD editor."
+	},
+	"targetrender": {
+		"tr": "Son vurduğun hedefin çevresinde aşağı yukarı süzülen bir halka çizer; kalabalıkta kime vurduğunu kaybetmezsin.\nHedef ölünce, uzaklaşınca ya da süre dolunca söner. Yalnızca senin ekranında görünür.",
+		"en": "Draws a ring floating up and down around the last target you hit, so you do not lose it in a crowd.\nIt fades when the target dies, moves away or the time runs out. Only you can see it."
+	},
+	"jumpcircles": {
+		"tr": "Zıpladığın yerde genişleyip sönen bir halka çizer. Yalnızca görsel bir efekttir, başkaları görmez.\nRengini, süresini ve büyüklüğünü ayarlayabilirsin.",
+		"en": "Draws a ring that grows and fades where you jump. It is only a visual effect and others cannot see it.\nYou can set its colour, duration and size."
+	},
+	"hiteffect": {
+		"tr": "Vurduğun yerde kısa bir halka ve kıvılcımlar çıkarır. Hasarı etkilemez, yalnızca senin ekranında görünür.\nRengi, süreyi ve kıvılcımları ayarlayabilirsin.",
+		"en": "Shows a short ring and sparks where you hit. It does not affect damage and only you can see it.\nYou can set the colour, duration and sparks."
+	},
+	"trails": {
+		"tr": "Yürüdüğün yolda giderek solan bir iz çizer. Yalnızca senin ekranında görünür.\nVarsayılan olarak yalnızca üçüncü şahıs kamerada çıkar.",
+		"en": "Draws a fading trail where you move. Only you can see it.\nBy default it appears only in third-person view."
+	},
+	"autocrystal": {
+		"tr": "Menzildeki hedefe en çok hasarı verecek obsidyen ya da bedrock üstüne end crystal koyar ve uygun kristalleri kırar. Her adımda hem hedefin hem senin alacağın hasar hesaplanır; sınırı aşan ya da seni öldürecek patlama yapılmaz.\nKristal hotbar'da olmalı. Menzilin oyunun izin verdiğinden uzağa çıkmaz. Çoğu sunucuda otomatik savaş yasaktır ve ban sebebidir.",
+		"en": "Places end crystals on the obsidian or bedrock that deals the most damage to a target in range, and breaks suitable crystals. Damage to both the target and you is calculated each time; explosions above your limit or that would kill you are skipped.\nCrystals must be in your hotbar. It does not reach further than the game allows. Most servers forbid automatic combat and ban for it."
+	},
+	"crystalmacro": {
+		"tr": "Elinde end crystal varken sağ tıklayınca çalışır: gerekiyorsa önce obsidyen koyar, üstüne kristali koyar ve kristal görününce patlatır. Tuşu basılı tutarsan tekrarlar.\nHedef aramaz ve nişan almaz; nereye baktığına sen karar verirsin. Seni öldürecek patlamayı istersen atlar. Makrolar bazı sunucularda yasaktır.",
+		"en": "Works when you right-click with an end crystal in hand: it places obsidian first if needed, puts the crystal on top and blows it up once it appears. Hold the button to repeat.\nIt does not search for targets or aim; you decide where to look. It can skip explosions that would kill you. Some servers forbid macros."
+	},
+	"pvp": {
+		"tr": "Otomatik totem, kristal ve kılıcı tek modülde birleştirir. Her tick yalnızca bir iş yapar: önce sol eli totemle doldurur, sonra duruma göre kristal koyar, kırar ya da kılıçla vurur.\nHasar sınırlarını ve hangi hedeflere vurulacağını ayarlardan belirle. Pro PvP ya da Oto Kristal ile aynı anda açma, birbirlerine karışırlar. Birçok sunucuda ban sebebidir.",
+		"en": "Combines auto totem, crystals and sword in one module. It does one thing per tick: it refills the offhand totem first, then places or breaks crystals or hits with the sword.\nSet damage limits and target types in the settings. Do not run it together with Pro PvP or Auto Crystal, they get in each other's way. Bannable on many servers."
+	},
+	"propvp": {
+		"tr": "Tuşunu basılı tuttuğun sürece crystal PvP'yi senin yerine yürütür. Sıra hep aynıdır: önce hayatta kal (totem), son totemde pearl ile kaç, uygunsa altın elma ye, sonra saldır (kılıç kombosu, obsidyen, kristal). Tuşu bırakınca durur.\nTotem, kristal, obsidyen, kılıç, altın elma ve pearl hotbar'da olmalı. Kendi hasar sınırlarını düşük tutmak seni korur ama saldırıyı azaltır. Birçok sunucuda ban sebebidir.",
+		"en": "Runs crystal PvP for you while you hold its key. The order is always the same: stay alive (totem), escape with a pearl on the last totem, eat a golden apple when it fits, then attack (sword combo, obsidian, crystals). Release the key to stop.\nKeep totems, crystals, obsidian, a sword, golden apples and pearls in the hotbar. Low self-damage limits protect you but reduce attacks. Bannable on many servers."
+	},
+	"aimassist": {
+		"tr": "Nişangahını yakındaki hedefe doğru yumuşakça kaydırır; vuruşu sen yaparsın. Nişangah zaten hedefin seçtiğin bölgesindeyse karışmaz. Koşan hedefin birkaç tick sonraki yerine göre nişan alır ve hedef kaybolana kadar başkasına atlamaz.\nMenzil, açı ve dönüş hızını düşürmek daha doğal hissettirir. Varsayılan olarak yalnızca elinde silah varken çalışır. Birçok sunucuda yasaktır.",
+		"en": "Moves your crosshair smoothly towards a nearby target; you do the hitting. It does nothing when the crosshair is already on the chosen part of the target. It aims at where a running target will be a few ticks later and keeps the same target until it is lost.\nLower range, angle and turn speed feel more natural. By default it only works while you hold a weapon. Forbidden on many servers."
+	},
+	"triggerbot": {
+		"tr": "Nişangahın bir hedefin üstündeyken senin yerine vurur; bakışını hareket ettirmez. Vuruşlar arası süre silahın dolumuna ya da seçtiğin hıza göre belirlenir ve her seferinde biraz değişir.\nZıplarken kritik vuruş için düşüşü bekleyebilir, kalkan tutana vurmamayı seçebilir. Hangi hedeflere vurulacağını ayarlardan seç. Birçok sunucuda yasaktır.",
+		"en": "Attacks for you while your crosshair is on a target; it does not move your view. The time between hits follows the weapon's cooldown or the speed you choose, and varies a little each time.\nWhen you jump it can wait for the fall to land a critical hit, and it can avoid hitting raised shields. Choose the target types in the settings. Forbidden on many servers."
+	},
+	"hitboxes": {
+		"tr": "Oyuncuların vuruş kutusunu senin tarafında biraz büyütür; nişangahın kıl payı kaçırsa da vuruş sayılır.\nBüyütme değerini küçük tut: sunucu büyük değerleri reddedebilir ya da hile sayabilir. İstersen yalnızca oyuncular yerine bütün canlılarda çalışır.",
+		"en": "Makes player hitboxes slightly larger on your side, so a hit counts even if your crosshair narrowly misses.\nKeep the value small: servers may reject large values or treat them as cheating. It can also apply to all entities instead of players only."
+	},
+	"nomissdelay": {
+		"tr": "Oyunda boşa vurunca kısa bir bekleme olur (10 tick). Bu modül o beklemeyi kaldırır; ıskalarsan hemen yeniden vurabilirsin.\nSilahın dolum süresini değiştirmez; erken vuruş yine az hasar verir.",
+		"en": "The game adds a short delay (10 ticks) after a missed swing. This module removes it, so you can swing again right away.\nIt does not change the weapon's cooldown; hitting early still deals less damage."
+	},
+	"jumpreset": {
+		"tr": "Vurulup geri tepme aldığın anda zıplar; zıplamanın itişi geri tepmenin bir kısmını azaltır.\nŞans ayarı her vuruşta mı yoksa bazen mi zıplanacağını belirler.",
+		"en": "Jumps the moment you are hit and knocked back; the push of the jump cancels part of the knockback.\nThe chance setting decides whether it jumps on every hit or only sometimes."
+	},
+	"anchormacro": {
+		"tr": "Tuşuna basınca bir tur çalışır: baktığın yere doğma çapası koyar, ışık taşıyla doldurur ve patlatır. Adımlar arasında ayarladığın aralıkta rastgele bekler.\nÇapa ve ışık taşı hotbar'da olmalı. Patlatırken elde tutulacak slota totem koyman önerilir. Nether'da çapa patlamadığı için çalışmaz.",
+		"en": "Runs once when you press its key: places a respawn anchor where you look, charges it with glowstone and blows it up. It waits a random time within your range between steps.\nKeep anchors and glowstone in the hotbar. A totem in the slot held while exploding is recommended. It does not work in the Nether because anchors do not explode there."
+	},
+	"doubleanchor": {
+		"tr": "Çapa makrosunun iki çapalı halidir: iki çapayı yan yana koyar, ikisini de doldurur ve arka arkaya patlatır.\nHotbar'da en az iki çapa ve iki ışık taşı gerekir. Patlama sana da hasar verir, totemsiz kullanma. Nether'da çalışmaz.",
+		"en": "The two-anchor version of the anchor macro: places two anchors side by side, charges both and blows them up one after the other.\nYou need at least two anchors and two glowstone in the hotbar. The explosion hurts you too, so do not use it without a totem. It does not work in the Nether."
+	},
+	"safeanchor": {
+		"tr": "Çapayı koyup doldurduktan sonra, patlatmadan önce çapayla arana bir ışık taşı bloğu koyar. Patlamanın sana gelen kısmı bu bloğa çarpar ve hasarın azalır.\nHotbar'da çapa ve ışık taşı gerekir. Nether'da çalışmaz.",
+		"en": "After placing and charging the anchor, it puts a glowstone block between you and the anchor before blowing it up. The blast aimed at you hits that block and your damage is reduced.\nNeeds anchors and glowstone in the hotbar. It does not work in the Nether."
+	},
+	"autoshieldbreaker": {
+		"tr": "Yakındaki bir oyuncu kalkan tutuyorsa hotbar'daki baltaya geçip vurur, sonra eski eşyana döner. Balta kalkanı 5 saniye devre dışı bırakır.\nİstersen ardından bir vuruş daha yapar. Hotbar'da balta olmalı.",
+		"en": "When a nearby player is blocking with a shield, it switches to the axe in your hotbar, hits, and switches back. An axe disables the shield for 5 seconds.\nIt can follow up with another hit. You need an axe in the hotbar."
+	},
+	"automace": {
+		"tr": "Yeterince yüksekten düşerken altında bir oyuncu varsa topuza geçer ve menzile girince vurur; topuz ne kadar düşersen o kadar sert vurur. Kısa düşüşte Delme, uzun düşüşte Yoğunluk büyülü topuzu seçer.\nHedef kalkan tutuyorsa önce baltayla kırmayı dener. Yere inince eski eşyana döner.",
+		"en": "When you fall far enough with a player below you, it switches to the mace and hits in range; the mace hits harder the further you fall. It picks a Breach mace for short falls and a Density mace for long ones.\nIf the target is blocking, it tries to break the shield with an axe first. It switches back once you land."
+	},
+	"spearswap": {
+		"tr": "Hedefin elindeki silahın menzilinin dışında ama mızrağın menzilindeyse hotbar'daki mızrağa geçer; hedef yaklaşınca eski silahına döner.\nVuruşu sen yaparsın. Menziller eşyaların kendi değerlerinden okunur.",
+		"en": "Switches to the spear in your hotbar when the target is out of reach for your weapon but within spear range, and switches back when it gets close.\nYou do the hitting. The ranges are read from the items themselves."
+	},
+	"keypearl": {
+		"tr": "Tuşuna basınca hotbar'daki ender incisine geçer, baktığın yöne atar ve eski eşyana döner. Her basış bir atıştır.\nİnci bekleme süresindeyken işe yaramaz. İnince can kaybedersin.",
+		"en": "Switches to the ender pearl in your hotbar, throws it where you look and switches back when you press its key. One throw per press.\nIt does nothing while pearls are on cooldown. Landing costs health."
+	},
+	"keywindcharge": {
+		"tr": "Tuşuna basınca hotbar'daki rüzgâr topuna geçer, baktığın yöne atar ve eski eşyana döner. Yere doğru atarsan seni havaya fırlatır.\nHotbar'da rüzgâr topu olmalı.",
+		"en": "Switches to the wind charge in your hotbar, throws it where you look and switches back when you press its key. Thrown at the ground, it launches you upwards.\nYou need wind charges in the hotbar."
+	},
+	"predictdoublehand": {
+		"tr": "Sol elindeki totem patlarsa hemen ardından gelen darbeye karşı ana eline de totem alır. Yakındaki kristalin ya da dolu çapanın tahmini hasarı canını aşıyorsa, topuzla dalan biri varsa ya da canın çok düşükse çalışır.\nTehlike geçince eski eşyana döner. Yedek totem hotbar'da olmalı.",
+		"en": "Puts a second totem in your main hand, in case the offhand one pops and another hit follows. It acts when the estimated damage of a nearby crystal or charged anchor exceeds your health, someone dives with a mace, or your health is very low.\nIt switches back when the danger passes. Keep a spare totem in the hotbar."
+	},
+	"hovertotem": {
+		"tr": "Envanter açıkken fareyi bir totemin üstüne getirmen yeter: totem sol eline geçer. İstersen seçtiğin hotbar slotuna da bir tane koyar.\nTıklamana gerek yoktur; F tuşuna basmışsın gibi çalışır.",
+		"en": "With the inventory open, just move the mouse over a totem and it goes to your offhand. It can also put one in a hotbar slot you choose.\nNo click needed; it works as if you pressed F."
+	},
+	"holeesp": {
+		"tr": "Kristal ve çapa patlamalarından korunabileceğin 1x1 delikleri gösterir: altı ve dört yanı patlamaya dayanıklı olmalıdır. Yalnızca bedrock ise yeşil, kırılabilir obsidyen varsa kırmızıdır.\nÇevren saniyede iki kez taranır.",
+		"en": "Shows 1x1 holes that protect you from crystal and anchor explosions: the floor and all four sides must be blast resistant. Green means bedrock only, red means it contains breakable obsidian.\nYour surroundings are scanned twice a second."
+	},
+	"friends": {
+		"tr": "Savaş modüllerinin arkadaşlarına vurmasını engeller. Bir oyuncuya bakıp orta tıklayınca listeye eklenir, tekrar tıklayınca çıkar.\nListe config/basefinder/friends.txt dosyasındadır. Modül kapalıysa koruma da kapalıdır. Elle yaptığın vuruşları engellemez.",
+		"en": "Stops combat modules from hitting your friends. Look at a player and middle-click to add them, middle-click again to remove.\nThe list is stored in config/basefinder/friends.txt. Protection is off when the module is off. It does not block hits you make yourself."
+	},
+	"teams": {
+		"tr": "Skor tablosunda seninle aynı takımda olan oyunculara savaş modüllerinin vurmasını engeller.\nYalnızca sunucu takımları oyunun takım sistemiyle kuruyorsa işe yarar.",
+		"en": "Stops combat modules from hitting players on your scoreboard team.\nIt only works when the server uses the game's own team system."
+	},
+	"pearlchase": {
+		"tr": "Son saniyelerde dövüştüğün rakip inci atarsa düşeceği yeri hesaplar ve senin incini de oraya atar; rakiple yaklaşık aynı anda varırsın.\nCanın düşükse ya da yer çok yakınsa atmaz. Hotbar'da inci olmalı. İnince can kaybedersin.",
+		"en": "When an opponent you fought in the last seconds throws a pearl, it works out where it will land and throws your pearl there too, so you arrive at about the same time.\nIt does not throw when your health is low or the spot is too close. Keep pearls in the hotbar. Landing costs health."
+	},
+	"autototem": {
+		"tr": "Sol elin boşalınca, örneğin totem patlayınca, envanterdeki bir totemi sol ele koyar. Normalde envanteri açmaz; F tuşuyla değiştirmiş gibi tek işlem yapar.\nİstersen gecikme ekleyebilir, hotbar'da yedek totem tutabilir ya da envanteri görünür şekilde açıp takmasını seçebilirsin. Envanterde totem kalmadıysa bir şey yapamaz. Bazı sunucularda yasaktır.",
+		"en": "When your offhand becomes empty, for example after a totem pops, it moves a totem from the inventory to the offhand. Normally it does not open the inventory; it is a single action, as if you swapped with F.\nYou can add a delay, keep a spare totem in the hotbar, or choose to have the inventory visibly opened. It can do nothing when you run out of totems. Forbidden on some servers."
+	},
+	"afkguard": {
+		"tr": "AFK beklerken tehlike görürse seni sunucudan çıkarır ve nedenini ekrana yazar. Tehlikeler: totem patlaması, hasar alıp can sınırının altına düşmek ve istersen yaklaşan bir oyuncu.\nHer oturumda elle açman gerekir. Sunucu dövüş sırasında çıkanı öldürüyorsa bu ceza yine geçerlidir.",
+		"en": "Disconnects you when it sees danger while you are AFK and shows the reason. Dangers are a totem pop, taking damage below your health limit and, if you want, an approaching player.\nYou must turn it on each session. If the server kills players who log out in combat, that penalty still applies."
+	},
+	"autoattack": {
+		"tr": "AFK mob farmı içindir: nişangahının önüne gelen moba, silahın dolunca vurur. Bakışını çevirmez, hedef aramaz ve menzilini uzatmaz.\nOyunculara ve evcil hayvanlara vurmaz. Silahın kırılmasın diye belirli dayanıklılıkta durabilir.",
+		"en": "Made for AFK mob farms: hits the mob in front of your crosshair when your weapon is charged. It does not turn your view, look for targets or extend your reach.\nIt never hits players or pets. It can stop at a set durability so the weapon does not break."
+	},
+	"autocommand": {
+		"tr": "Yazdığın komutu ya da mesajı modülü açınca ve istersen sunucuya her girişte bir kez gönderir. / ile başlayan yazı komut, diğerleri sohbet mesajı olur.\nGirişte komut yutuluyorsa Gecikme ayarını artır. Buraya şifre yazma: ayar dosyasında düz yazı olarak durur.",
+		"en": "Sends the command or message you typed once when you turn it on and, if you want, every time you join a server. Text starting with / is a command, anything else is a chat message.\nIf the command is lost when joining, raise the delay. Do not put passwords here: the settings file stores them as plain text."
+	},
+	"autodig": {
+		"tr": "Durduğun yerden hedef Y seviyesine kadar dümdüz aşağı kazar. Her bloktan önce etrafına bakar; lav, su, altta boşluk ya da bedrock görürse durur ve nedenini yazar.\nHasar alınca da durabilir. Kazma hızı normal elinle kazdığın gibidir. Yine de yanında inci ya da su kovası bulundur.",
+		"en": "Digs straight down from where you stand to the target Y level. It checks around every block first and stops with a reason when it sees lava, water, a drop below or bedrock.\nIt can also stop when you take damage. Mining speed is the same as by hand. Still, keep a pearl or water bucket with you."
+	},
+	"autoenchant": {
+		"tr": "Büyü masası açıkken eşyaları sırayla koyar, lapisi doldurur ve istediğin büyü çıkınca büyüler. Masanın göstermediği büyüleri de önceden hesaplar. İstediğin çıkmazsa düz bir kitap büyüleyerek seçenekleri yeniler.\nXP biterse kayıtlı farm noktasında (/buyu farm) mob kesebilir, biriken kitapları öğütme taşında (/buyu tas) sökebilir. Kitap, lapis, XP ve boş envanter gözü gerekir; envanter dolarsa durur.",
+		"en": "With an enchanting table open, it inserts items one by one, fills in lapis and enchants when the enchantment you want comes up. It also works out the enchantments the table does not show. If your target is missing, it enchants a plain book to refresh the options.\nWhen XP runs out it can kill mobs at a saved farm spot (/buyu farm) and grind leftover books at a grindstone (/buyu tas). It needs books, lapis, XP and free inventory slots; it stops when the inventory is full."
+	},
+	"autoraid": {
+		"tr": "Raid farmı içindir: raid bitince yenisini başlatmak için Kötü Kehanet Şişesi içer. Süren bir raid ya da etkin bir kehanet varsa beklemede kalır.\nŞişe sol eldeyse silahın elinde kalır; değilse hotbar'daki kullanılır ve eski slota dönülür.",
+		"en": "Made for raid farms: drinks an Ominous Bottle to start a new raid when one ends. It waits while a raid or omen effect is active.\nWith the bottle in your offhand, your weapon stays in your hand; otherwise it uses one from the hotbar and switches back."
+	},
+	"autosell": {
+		"tr": "Envanterindeki ya da kayıtlı sandıklardaki eşyaları sunucunun satış komutuyla satar. Açıkken envanter doldukça ve ayarladığın aralıkta çalışır; /sat ve sandık ekranındaki Sat düğmesi modül kapalıyken de kullanılabilir.\nTotem, büyülü ve isimli eşyalar varsayılan olarak korunur. AFK bırakmadan önce Satılmayacaklar listesini mutlaka kontrol et: satılan eşya geri gelmez.",
+		"en": "Sells items from your inventory or saved chests with the server's sell command. While on, it runs as the inventory fills and at the interval you set; /sat and the Sell button on chest screens work even when it is off.\nTotems, enchanted and named items are protected by default. Check the do-not-sell list before leaving it AFK: sold items do not come back."
+	},
+	"autospawnersell": {
+		"tr": "Belirli aralıklarla menzildeki spawner'lara sağ tıklar, açılan menüde satış düğmesini adıyla bulup basar ve sıradakine geçer. DonutSMP için yapılmıştır.\nSpawner'ların yanında durmalısın. Düğme bulunamazsa o spawner atlanır; düğmenin adı farklıysa ayarlardan değiştir.",
+		"en": "Right-clicks spawners in range at set intervals, finds the sell button by name in the menu, clicks it and moves to the next. Made for DonutSMP.\nYou must stand near the spawners. If the button is not found, that spawner is skipped; change the button name in the settings if it differs."
+	},
+	"autoshop": {
+		"tr": "DonutSMP mağazasından bir eşyayı senin yapacağın yoldan alır: komutu gönderir, yazdığın adlara sırayla tıklar, onaylar ve istediğin sayıda tekrarlar. Yol, kategori > eşya biçiminde yazılır.\nPara bitince ya da envanter dolunca durur. Gerçek oyun paranı harcar: önce Kaç kez satın al ayarını 1 yapıp dene.",
+		"en": "Buys an item from the DonutSMP shop the way you would: sends the command, clicks the names you listed in order, confirms and repeats as often as you set. Write the path as category > item.\nIt stops when you run out of money or space. It spends your in-game money: try it with a purchase count of 1 first."
+	},
+	"autoshulkerbuy": {
+		"tr": "Auto Shop'un shulker kutusu almaya hazır ayarlanmış halidir; /shop menüsünde End > Shulker Box yolunu izler.\nGerçek oyun paranı harcar. Mağaza düzeni değiştiyse yolu ayarlardan düzelt.",
+		"en": "A version of Auto Shop preset to buy shulker boxes; it follows End > Shulker Box in the /shop menu.\nIt spends your in-game money. If the shop layout has changed, fix the path in the settings."
+	},
+	"autotpa": {
+		"tr": "Arkadaş listendeki oyunculardan gelen ışınlanma isteklerini kısa bir gecikmeyle kabul eder. Buraya ışınlan istekleri tuzak olabileceği için ayrıca açmadıkça kabul edilmez.\nİstersen belirli bir oyuncuya ya da sunucudakilere aralıklı istek de gönderir. Herkese istek göndermek spam sayılıp ceza getirebilir.",
+		"en": "Accepts teleport requests from players on your friends list after a short delay. Requests that would move you to someone else can be a trap, so they are not accepted unless you allow it.\nIt can also send requests to one player or to people on the server at intervals. Sending requests to everyone may count as spam and be punished."
+	},
+	"orderdrop": {
+		"tr": "DonutSMP'de Orders > Collect Items menüsünü açınca eşyaları sayfa sayfa yere attırır ve sayfa bitince sonrakine geçer.\nEşyalar yere düştüğü için yanında kimse yokken ve toplama alanında kullan. Düğme bulunamazsa durur.",
+		"en": "When you open Orders > Collect Items on DonutSMP, it drops the items page by page and moves on when a page is empty.\nThe items fall on the ground, so use it where you can collect them and nobody is near. It stops if a button is not found."
+	},
+	"donut": {
+		"tr": "DonutSMP sohbetini okuyarak yardımcı olur: satış, alım ve teslimlerden gelir, gider ve saatlik kazancını hesaplar; buraya ışınlan isteklerinde tuzak uyarısı verir; site reklamı yapan fısıltıları gizler.\nAyrıntı için /donut yaz. Varsayılan olarak yalnızca DonutSMP'de çalışır.",
+		"en": "Helps by reading DonutSMP chat: it works out your income, spending and hourly profit from sales, purchases and deliveries, warns about teleport-here requests that may be traps, and hides whispers advertising websites.\nType /donut for details. By default it only works on DonutSMP."
+	},
+	"donutwheel": {
+		"tr": "Tuşu (varsayılan Sol Alt) basılı tutunca bir çark açılır; fareyi bir dilime götürüp bırakınca o komut ya da modül çalışır.\nDilimleri /wheel ile düzenle. Modülün kendi tuşu çarkı açıp kapatmaz, özelliği açar ya da kapatır.",
+		"en": "Hold the key (Left Alt by default) to open a wheel; move the mouse to a slice and release to run that command or module.\nEdit the slices with /wheel. The module's own key turns the feature on or off, it does not open the wheel."
+	},
+	"market": {
+		"tr": "DonutSMP ihale evini sunucunun resmî API'sinden izler. Son satışlardan normal fiyatı hesaplar ve çok altındaki ilanları haber verir. API anahtarını oyunda /api yazarak alırsın.\nOtomatik alım kapalı gelir; açarsan ilan başına ve oturum için bütçe sınırı koy, çünkü oyun paranı harcar. API anahtarını kimseyle paylaşma.",
+		"en": "Watches the DonutSMP auction house through the server's official API. It works out the normal price from recent sales and reports listings far below it. Get your API key by typing /api in game.\nAutomatic buying is off by default; if you turn it on, set limits per listing and per session, because it spends your in-game money. Do not share your API key."
+	},
+	"pricewatch": {
+		"tr": "Seçtiğin eşyanın (varsayılan elitra) ihale evindeki en ucuz fiyatını izler ve hedefinin altına inince haber verir. Fiyatları senin açtığın /ah sayfalarından okur.\nİstersen belirli aralıklarla sayfayı kendisi açıp kapatır. Satın alma yapmaz.",
+		"en": "Tracks the lowest auction price of an item you choose (elytra by default) and alerts you when it drops below your target. It reads prices from the /ah pages you open.\nIt can also open and close the page by itself at intervals. It does not buy anything."
+	},
+	"durability": {
+		"tr": "Elindeki aletin ya da üstündeki zırhın dayanıklılığı sınırın altına inince uyarır ve azalanları HUD'da listeler.\nHer eşya için bir kez uyarır; eşyayı tamir edince ya da değiştirince yeniden kurulur.",
+		"en": "Warns you when the durability of your tool or armor drops below the limit and lists worn items on the HUD.\nIt warns once per item and resets when you repair or change it."
+	},
+	"farmstats": {
+		"tr": "AFK farmının verimini ölçer. Yakındaki mob ölümlerini ve biten raidleri sayar; Evoker totem düşürdüğü için ölen Evoker sayısı totem sayısını verir. Saatlik hızı da yazar.\nKapatıp açınca sıfırlanır. İstersen envantere giren eşyaları da sayar; sandıktan aldıkların da buna eklenir.",
+		"en": "Measures your AFK farm's output. It counts nearby mob deaths and finished raids; Evokers drop a totem, so Evoker deaths equal totems. It also shows the hourly rate.\nTurning it off and on resets it. It can count items entering your inventory too; items you take from chests are included."
+	},
+	"homereset": {
+		"tr": "Tek tuşla home'unu bulunduğun yere taşır: önce siler, sunucu onaylayınca yeniden kurar. Ayarlardan home adını yaz.\nEski home gerçekten silinir ve geri alınamaz. İş bitince modül kendini kapatır.",
+		"en": "Moves your home to where you stand with one key: it deletes the home first and sets it again once the server confirms. Enter the home name in the settings.\nThe old home is really deleted and cannot be restored. The module turns itself off when done."
+	},
+	"notifications": {
+		"tr": "Modüllerin haberlerini sohbet yerine ekranda kısa süre kalan kutularla gösterir. Totem patlayınca kaç totem kaldığını yazar ve elinde totem yokken hatırlatır.\nKapatırsan haberler sohbete yazılır. Totemi eline koymaz; bunun için Otomatik Totem var.",
+		"en": "Shows module news in small boxes instead of chat. When a totem pops it tells you how many are left, and it reminds you when you hold none.\nIf you turn it off, the news goes to chat. It does not equip totems; Auto Totem does that."
+	},
+	"printer": {
+		"tr": "Litematica şemasındaki eksik blokları, sen yanından geçerken doğru yönleriyle koyar. Varsayılan olarak alttan üste katman katman ilerler; gerekirse blokları envanterden getirir.\nLitematica modu ve yüklenmiş bir şema gerekir. Yanlış blokları kırmaz, yalnızca sayısını yazar. Üst üste hata olursa durur. Bazı sunucularda yasaktır.",
+		"en": "Places missing blocks from a Litematica schematic with the correct orientation as you walk past. By default it works layer by layer from the bottom and can fetch blocks from your inventory.\nIt needs the Litematica mod and a loaded schematic. It does not break wrong blocks, it only counts them, and it stops after repeated errors. Forbidden on some servers."
+	},
+	"profiler": {
+		"tr": "Her modülün ne kadar süre harcadığını HUD'da listeler; en ağır olan en üsttedir. Oyunun hangi modül yüzünden kastığını bulmaya yarar.\nKare başına süre FPS'i etkiler: 60 FPS için bir karenin toplam süresi 16,7 ms'dir.",
+		"en": "Lists how much time each module takes on the HUD, heaviest first. It helps you find which module slows the game down.\nTime per frame affects FPS: at 60 FPS a whole frame has 16.7 ms."
+	},
+	"renderprobe": {
+		"tr": "Sunucunun yer altını hangi uzaklığa kadar gerçek gönderdiğini ölçen bir test aracıdır. Uzaklığa göre hava, cevher ve deepslate oranını sayar, sonucu HUD'a ve log dosyasına yazar.\nUzakta hava oranı sıfıra yakınsa sunucu orayı gizliyordur. Günlük oyunda açık olmasına gerek yok.",
+		"en": "A test tool that measures how far away the server sends the real underground. It counts air, ore and deepslate by distance and writes the result to the HUD and the log file.\nIf the share of air is near zero far away, the server is hiding that area. You do not need it for normal play."
+	},
+	"staffwatch": {
+		"tr": "Yakında bir yetkili olabileceğini gösteren işaretlere bakar: sekme listesinde admin ya da mod rütbesi, izleyici moduna geçen biri, görünmez ya da listede gizli bir oyuncu ve sana uzun süre bakan şüpheli biri.\nTamamen gizlenmiş yetkili hiçbir modla görülemez: uyarı gelmemesi kimsenin izlemediği anlamına gelmez.",
+		"en": "Looks for signs that staff may be nearby: an admin or mod rank in the tab list, someone switching to spectator, an invisible or unlisted player, or a suspicious player looking at you for a while.\nFully vanished staff cannot be seen by any mod: no alert does not mean nobody is watching."
+	},
+	"streamer": {
+		"tr": "Video ve yayın içindir: adını takma adla değiştirir ve ekrandaki koordinat gibi görünen büyük sayıları yıldızlar. HUD, harita, F3 ve sohbet birlikte gizlenir.\nVarsayılan olarak 4 basamaktan kısa sayılar gizlenmez. Yalnızca senin ekranın değişir; yayından önce kısa bir deneme kaydı yap.",
+		"en": "For videos and streams: replaces your name with an alias and masks large numbers that look like coordinates. The HUD, map, F3 and chat are covered together.\nBy default numbers with fewer than 4 digits are not hidden. Only your screen changes; make a short test recording before you stream."
+	},
+	"theme": {
+		"tr": "Menünün ve HUD'un görünümünü ayarlar: hazır temalar, vurgu renkleri, arka plan karartması, animasyonlar, yazı tipi ve dil.\nKapatırsan arayüz varsayılan görünüme döner, ayarların silinmez.",
+		"en": "Controls how the menu and HUD look: ready-made themes, accent colours, background dimming, animations, font and language.\nTurning it off restores the default look without deleting your settings."
+	},
+	"fastplace": {
+		"tr": "Sağ tık basılıyken blokları beklemeden art arda koyar; oyun normalde iki blok arasında 4 tick bekler.\nBlokların fazladan harcanmasına dikkat et. Bazı sunucular çok hızlı koymayı hile sayar.",
+		"en": "Places blocks back to back while you hold right-click; the game normally waits 4 ticks between blocks.\nWatch out for wasting blocks. Some servers treat very fast placing as cheating."
+	},
+	"chatmacro": {
+		"tr": "Beş hazır mesajı ya da komutu tuşlara atar. Tuşları Ayarlar > Kontroller > BaseFinder içindeki Sohbet makrosu satırlarından seç.\n/ ile başlayanlar komut olarak gider. Menü ya da sohbet açıkken çalışmaz.",
+		"en": "Binds five ready messages or commands to keys. Choose the keys under Options > Controls > BaseFinder in the chat macro rows.\nText starting with / is sent as a command. It does not work while a menu or chat is open."
+	},
+	"coordsnapper": {
+		"tr": "Bulunduğun koordinatları tek tuşla panoya kopyalar; başka yere Ctrl+V ile yapıştırabilirsin. Boyutu da ekleyebilir.\nSohbete de gönder ayarı koordinatını herkese gösterir, dikkatli kullan. Kopyaladıktan sonra modül kendini kapatır.",
+		"en": "Copies your coordinates to the clipboard with one key; paste them anywhere with Ctrl+V. It can include the dimension.\nThe option to also send them to chat shows your location to everyone, so be careful. The module turns itself off after copying."
+	},
+	"weathernotifier": {
+		"tr": "Yağmur ya da fırtına başlayınca ve bitince haber verir; istersen ses de çalar.\nSunucuya girdikten sonraki ilk saniyelerdeki hava değişimi sayılmaz.",
+		"en": "Alerts you when rain or a thunderstorm starts and ends, with an optional sound.\nWeather changes in the first seconds after joining are ignored."
+	}
+}

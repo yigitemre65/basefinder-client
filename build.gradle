@@ -1,0 +1,89 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+base {
+	archivesName = "basefinder"
+}
+
+loom {
+	mods {
+		"basefinder" {
+			sourceSet sourceSets.main
+		}
+	}
+}
+
+// Oyun içi otomatik test: src/gametest altındaki testleri gerçek bir client'ta çalıştırır.
+// Calistirmak icin: gradlew runClientGameTest (testler mod .jar'ina dahil edilmez)
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "basefinder-test"
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+// Testin sadece bir bolumunu calistirmak icin: gradlew runClientGameTest -PonlyTest=derin
+tasks.matching { it.name == "runClientGameTest" }.configureEach {
+	if (project.hasProperty("onlyTest")) {
+		systemProperty "basefinder.onlyTest", project.property("onlyTest")
+	}
+	if (project.hasProperty("printerSchematic")) {
+		systemProperty "basefinder.printerSchematic", project.property("printerSchematic")
+	}
+}
+
+dependencies {
+	// Surumler gradle.properties dosyasindan gelir
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+	// Fabric API: tus atamalari, tick ve render event'leri icin kullaniyoruz
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// Yazici modulu Litematica'nin sema dunyasini okur. Yalnizca derleme icin: oyunda Litematica yoksa modul kendini
+	// kapali tutar (bkz. printer/SchematicSources). Jar'lar kullanicinin mods klasorundeki surumlerin kopyasi.
+	compileOnly files("libs/litematica-fabric-26.3-0.29.1.jar", "libs/malilib-fabric-26.3-0.30.2.jar")
+	// Gercek Litematica ile oyun ici test: gradlew runClientGameTest -PonlyTest=printerlit -Plitematica
+	if (project.hasProperty("litematica")) {
+		localRuntime files("libs/litematica-fabric-26.3-0.29.1.jar", "libs/malilib-fabric-26.3-0.30.2.jar")
+	}
+	gametestCompileOnly files("libs/litematica-fabric-26.3-0.29.1.jar", "libs/malilib-fabric-26.3-0.30.2.jar")
+
+	// Istege bagli: gelistirme ortamini Sodium ile calistirmak icin
+	// gradlew runClientGameTest -PsodiumJar="C:/.../sodium-fabric-x.y.z.jar"
+	if (project.hasProperty("sodiumJar")) {
+		localRuntime files(project.property("sodiumJar"))
+	}
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+	it.options.encoding = "UTF-8"
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	def projectName = project.name
+	inputs.property "projectName", projectName
+
+	from("LICENSE") {
+		rename { "${it}_$projectName" }
+	}
+}

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and help (Discord)
+    url: https://discord.gg/7cTvf3f2k6
+    about: Ask how to install or use the mod.
+  - name: Security problem (private)
+    url: https://github.com/yigitemre65/basefinder-client/security/advisories/new
+    about: Please don't report security problems in a public issue.

@@ -1,0 +1,56 @@
+# Changelog
+
+All notable changes to the mod are listed here, newest first. Downloads are on the
+[Releases page](https://github.com/yigitemre65/basefinder-client/releases).
+
+## 1.0.3-beta - Unreleased
+
+### Added
+- **Auto RTP**: repeats your RTP command, scans each spot, then stops and alerts you at a base above your score limit or a
+  block you picked. It also stops on low health, after 3 failed teleports and at a teleport limit. Off by default.
+  Suggested by a community member on Discord.
+- **New menu**: glass panels, module cards with their own icons, search, live settings next to the list and short
+  animations. Animations can be turned off in Settings.
+- **How it works** tab for every module: what it does, how and what its limits are, in English and Turkish.
+- Card on screen when Base Finder finds a base.
+
+### Changed
+- Boxes around bases, players and mobs have bright corners and thin edges. Names, health and distance are small labels
+  that stay readable at any distance. Base cards, the chunk map and the module lists use the same glass style.
+- The Base Finder list on screen is much smaller: one line per base, up to 3 bases.
+- Base Finder no longer shows the same details in three places. The list, the label on the base and the card you get when
+  you look at it have separate switches, and only the list is on by default. They replace the HUD list, Waypoint labels and
+  Why marked card settings, so set them once again.
+- The card, chat message and sound for a new base have separate switches, plus position, time and minimum score settings.
+- The menu no longer freezes for a moment the first time you open it, and the menu and HUD take much less time per frame.
+- English texts now use the right singular and plural: 1 site, 2 sites.
+- The Discord invite in chat appears once each time you start the game, in the first world you join. Only you see it.
+- Gold is the new default theme. The earlier themes are still there.
+- Block clicking, TriggerBot timing, AimAssist and the packet filter were rewritten. Your saved settings are kept.
+- Clearer names for the AimAssist settings.
+
+### Removed
+- **AutoTool** and **AutoSprint**.
+- Leftover code and texts of modules that no longer exist.
+
+### Licensing
+- Parts of earlier versions were adapted from a third-party project whose license does not fit this one. Those parts were
+  removed or rewritten from scratch.
+
+## 1.0.2-beta - 2026-12-23
+
+### Added
+- Auto Totem: optional "Open inventory, equip totem, close" mode. Off by default.
+- Discord button in the menu, and a one-time invite message in chat that only you can see.
+
+### Fixed
+- Auto Totem now refills the hotbar slot of a totem that popped in your hand.
+
+## 1.0.1-beta - 2026-12-20
+
+### Added
+- Streamer Mode: hides your own name and large numbers that look like coordinates on your screen.
+
+## 1.0.0-beta - 2026-12-15
+
+- First public beta.

@@ -1,0 +1,29 @@
+{
+	"schemaVersion": 1,
+	"id": "basefinder",
+	"version": "${version}",
+	"name": "BaseFinder",
+	"description": "BaseFinder Client (BETA): base and stash finding, ESP and PvP tools. Discord: https://discord.gg/7cTvf3f2k6",
+	"authors": [
+		"Emre"
+	],
+	"license": "All-Rights-Reserved",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.emre.basefinder.BaseFinderClient"
+		]
+	},
+	"mixins": [
+		{
+			"config": "basefinder.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

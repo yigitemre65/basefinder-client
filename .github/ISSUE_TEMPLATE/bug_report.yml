@@ -1,0 +1,67 @@
+name: Bug report
+description: Something is broken or the game crashes
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Remove your API key, base coordinates and anything else private before you post.
+  - type: input
+    id: version
+    attributes:
+      label: BaseFinder version
+      placeholder: 1.0.3-beta
+    validations:
+      required: true
+  - type: input
+    id: loader
+    attributes:
+      label: Fabric Loader and Fabric API versions
+      placeholder: Loader 0.19.5, API 0.161.0+26.3
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where does it happen?
+      description: Singleplayer, or the name of the server
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Also tell us what you expected, and which module it is about.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Turn on ...
+        2. Go to ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log or crash report
+      description: |
+        Drag `.minecraft/logs/latest.log` (or the file from `.minecraft/crash-reports`) here.
+        It can contain your player name, chat and server addresses, so check it first.
+  - type: textarea
+    id: mods
+    attributes:
+      label: Other mods and clients
+      placeholder: Sodium, Krypton, ...
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you post
+      options:
+        - label: I use the latest BaseFinder release from the official GitHub page.
+          required: true
+        - label: I removed API keys and other private data.
+          required: true
