@@ -3,7 +3,7 @@
 All notable changes to the mod are listed here, newest first. Downloads are on the
 [Releases page](https://github.com/yigitemre65/basefinder-client/releases).
 
-## 1.0.3-beta - Unreleased
+## 1.0.3-beta - 2026-12-24
 
 ### Added
 - **Auto RTP**: repeats your RTP command, scans each spot, then stops and alerts you at a base above your score limit or a
