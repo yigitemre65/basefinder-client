@@ -8,6 +8,7 @@ import com.emre.basefinder.module.Module;
 import com.emre.basefinder.render.HudList;
 import com.emre.basefinder.setting.BooleanSetting;
 import com.emre.basefinder.setting.ColorSetting;
+import com.emre.basefinder.util.AlertSounds;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
@@ -17,7 +18,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -166,7 +166,7 @@ public class DonutModule extends Module {
 		LocalPlayer player = Minecraft.getInstance().player;
 		DonutLedger.Kind kind = ledger.accept(rawMessage);
 		if (kind == DonutLedger.Kind.SOLD && saleNotice.get() && player != null) {
-			player.playSound(SoundEvents.EXPERIENCE_ORB_PICKUP, 0.7F, 1.4F);
+			AlertSounds.play(AlertSounds.Alert.SALE);
 		}
 		if (kind != DonutLedger.Kind.NONE || !teleportWarning.get() || player == null) {
 			return;
@@ -175,7 +175,7 @@ public class DonutModule extends Module {
 		if (request.matches()) {
 			player.sendSystemMessage(Component.literal(CHAT_PREFIX + Lang.t("§cDİKKAT: §e") + request.group(1) + Lang.t("§c seni KENDİ YANINA çağırıyor.")
 					+ Lang.t(" §fKabul edersen onun olduğu yere ışınlanırsın; tanımıyorsan tuzak olabilir.")));
-			player.playSound(SoundEvents.NOTE_BLOCK_BASS.value(), 1.0F, 0.6F);
+			AlertSounds.play(AlertSounds.Alert.TELEPORT_TRAP);
 		}
 	}
 

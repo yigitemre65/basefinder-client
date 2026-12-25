@@ -9,6 +9,7 @@ import com.emre.basefinder.render.Toasts;
 import com.emre.basefinder.setting.BooleanSetting;
 import com.emre.basefinder.setting.IntSetting;
 import com.emre.basefinder.setting.StringSetting;
+import com.emre.basefinder.util.AlertSounds;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -16,7 +17,6 @@ import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
@@ -320,7 +320,7 @@ public class StaffWatchModule extends Module {
 		Toasts.show(TITLE, text, color);
 		LocalPlayer player = Minecraft.getInstance().player;
 		if (loud && sound.get() && player != null) {
-			player.playSound(SoundEvents.ANVIL_LAND, 0.4F, 1.8F);
+			AlertSounds.play(AlertSounds.Alert.STAFF);
 		}
 	}
 

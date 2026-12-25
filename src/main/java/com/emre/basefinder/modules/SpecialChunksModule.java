@@ -17,6 +17,7 @@ import com.emre.basefinder.special.ChunkEvidence.SignalResult;
 import com.emre.basefinder.special.ExposureTracker;
 import com.emre.basefinder.special.GrowthSignal;
 import com.emre.basefinder.special.SpecialChunkScanner;
+import com.emre.basefinder.util.AlertSounds;
 import com.mojang.blaze3d.platform.InputConstants;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
@@ -29,7 +30,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.AABB;
@@ -363,7 +363,7 @@ public class SpecialChunksModule extends Module implements ChunkTracker.Listener
 		String others = count > 1 ? " §7(+" + (count - 1) + ")" : "";
 		Toasts.show(TITLE, first.main().label() + ": §e" + first.evidence().centerX() + " " + first.evidence().centerZ() + "§r · "
 				+ duration(strongest(first)) + others, color(first.main()));
-		player.playSound(SoundEvents.EXPERIENCE_ORB_PICKUP, 0.5F, 1.2F);
+		AlertSounds.play(AlertSounds.Alert.SPECIAL_CHUNK);
 	}
 
 	private static SignalResult strongest(Shown entry) {

@@ -10,6 +10,7 @@ import com.emre.basefinder.render.HudList;
 import com.emre.basefinder.render.Toasts;
 import com.emre.basefinder.scan.ChunkTracker;
 import com.emre.basefinder.setting.BooleanSetting;
+import com.emre.basefinder.util.AlertSounds;
 import com.emre.basefinder.waypoint.DeathLog;
 import com.emre.basefinder.waypoint.ProximityAlerts;
 import com.emre.basefinder.waypoint.Waypoint;
@@ -22,7 +23,6 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -272,7 +272,7 @@ public class WaypointsModule extends Module implements ChunkTracker.Listener {
 		Toasts.show("Waypoint", Lang.t("Yaklaştın: §f") + waypoint.name() + " §e" + distance + "m " + Compass.name(yaw),
 				color(waypoint, waypoints.indexOf(waypoint)));
 		if (alertSound.get()) {
-			player.playSound(SoundEvents.NOTE_BLOCK_PLING.value(), 0.8F, 1.4F);
+			AlertSounds.play(AlertSounds.Alert.ARRIVAL);
 		}
 	}
 

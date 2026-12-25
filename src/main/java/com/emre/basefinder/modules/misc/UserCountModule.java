@@ -25,4 +25,9 @@ public class UserCountModule extends Module {
 	public void onTick(Minecraft mc) {
 		UserCount.tick(mc);
 	}
+
+	@Override
+	protected void onDisable() {
+		UserCount.leave();
+	}
 }

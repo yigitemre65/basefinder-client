@@ -13,47 +13,92 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 
 /**
- * Modu kaç kişinin kullandığını saymak için, oyuncu bir dünyadayken birkaç dakikada bir küçük bir sinyal gönderir.
+ * Modu kaç kişinin kullandığını saymak için oyuncu bir dünyaya girince ve çıkınca birer küçük sinyal gönderir.
+ * Arada düzenli sinyal yoktur; yalnızca giriş sinyali ulaşmazsa bir dakika sonra yeniden denenir.
  *
- * Gönderilen her şey: bu kuruluma özel rastgele bir numara ve mod sürümü. Oyuncu adı, sunucu, koordinat, base ya da ayar
- * gönderilmez. Sayım README'de, sitede ve modülün "Nasıl çalışır" sayfasında açıklanır; içerik değişirse oralar da
- * değişmeli. "Kullanıcı Sayımı" modülü kapatılınca hiçbir şey gönderilmez.
+ * Gönderilen her şey: bu kuruluma özel rastgele bir numara, mod sürümü ve girdi/çıktı bilgisi. Oyuncu adı, sunucu,
+ * koordinat, base ya da ayar gönderilmez. Sayım README'de, sitede ve modülün "Nasıl çalışır" sayfasında açıklanır; içerik
+ * değişirse oralar da değişmeli. "Kullanıcı Sayımı" modülü kapatılınca oyuncu dünyadaysa son bir çıkış sinyali gider,
+ * sonra hiçbir şey gönderilmez.
  */
 public final class UserCount {
 	/** Sayaç sunucusunun adresi. Boşsa hiçbir şey gönderilmez. */
 	private static final String ENDPOINT = "https://basefinder-sayac.basefinder-client.workers.dev/ping";
 	/** Yalnızca geliştirme ortamında: testler sinyali kendi yerel sunucusuna yönlendirir. */
 	private static final String TEST_PROPERTY = "basefinder.countUrl";
-	private static final long INTERVAL_MILLIS = Duration.ofMinutes(5).toMillis();
+	private static final long RETRY_MILLIS = Duration.ofMinutes(1).toMillis();
 	private static final Duration TIMEOUT = Duration.ofSeconds(10);
+	/** Oyun kapanırken çıkış sinyali için en fazla bu kadar beklenir. */
+	private static final long EXIT_WAIT_SECONDS = 3;
 
 	private static HttpClient client;
-	/** Rastgele kurulum numarası; ilk sinyalde oluşturulur ve dosyada saklanır. */
+	/** Rastgele kurulum numarası; ilk girişte oluşturulur ve dosyada saklanır. */
 	private static String id;
-	private static long nextSend;
+	/** Son gönderilen durum: oyuncu bir dünyada mı. */
+	private static volatile boolean online;
+	/** Giriş sinyali ulaşmadıysa bu zamandan önce yeniden denenmez. */
+	private static volatile long retryAt;
+	/** Sinyaller sırayla gider; çıkış, girişin önüne geçemez. */
+	private static CompletableFuture<Void> queue = CompletableFuture.completedFuture(null);
+	private static boolean exitHook;
 
 	private UserCount() {
 	}
 
-	/** Modül açıkken her tick çağrılır. */
+	/** Modül açıkken her tick çağrılır; yalnızca durum değişince sinyal gönderir. */
 	public static void tick(Minecraft mc) {
+		if (mc.player == null) {
+			leave();
+		} else if (!online && System.currentTimeMillis() >= retryAt) {
+			join();
+		}
+	}
+
+	private static void join() {
 		String url = endpoint();
-		if (url.isEmpty() || mc.player == null) {
+		if (url.isEmpty()) {
 			return;
 		}
-		long now = System.currentTimeMillis();
-		if (now >= nextSend) {
-			nextSend = now + INTERVAL_MILLIS;
-			if (id == null) {
-				id = read();
+		if (id == null) {
+			id = read();
+		}
+		if (id == null) {
+			id = UUID.randomUUID().toString();
+			write(id);
+		}
+		if (!exitHook) {
+			exitHook = true;
+			// Oyun dünyadayken kapatılır ya da çökerse de çıkış sinyali gitsin
+			Runtime.getRuntime().addShutdownHook(new Thread(UserCount::leaveOnExit, "BaseFinder çıkış sinyali"));
+		}
+		online = true;
+		send(url, true);
+	}
+
+	/** Oyuncu dünyadan çıkınca ya da modül kapatılınca çağrılır; zaten çıkmışsa bir şey yapmaz. */
+	public static void leave() {
+		if (online) {
+			online = false;
+			retryAt = 0;
+			String url = endpoint();
+			if (!url.isEmpty()) {
+				send(url, false);
 			}
-			if (id == null) {
-				id = UUID.randomUUID().toString();
-				write(id);
-			}
-			send(url);
+		}
+	}
+
+	private static void leaveOnExit() {
+		leave();
+		try {
+			queue.get(EXIT_WAIT_SECONDS, TimeUnit.SECONDS);
+		} catch (InterruptedException | ExecutionException | TimeoutException e) {
+			// Oyun zaten kapanıyor; sunucu kaydı bir süre sonra kendiliğinden düşürür
 		}
 	}
 
@@ -61,7 +106,7 @@ public final class UserCount {
 		return FabricLoader.getInstance().isDevelopmentEnvironment() ? System.getProperty(TEST_PROPERTY, "") : ENDPOINT;
 	}
 
-	private static void send(String url) {
+	private static void send(String url, boolean joined) {
 		if (client == null) {
 			client = HttpClient.newBuilder().connectTimeout(TIMEOUT).build();
 		}
@@ -69,9 +114,16 @@ public final class UserCount {
 				.map(mod -> mod.getMetadata().getVersion().getFriendlyString()).orElse("?");
 		HttpRequest request = HttpRequest.newBuilder(URI.create(url)).timeout(TIMEOUT)
 				.header("Content-Type", "application/json").header("User-Agent", "BaseFinder")
-				.POST(HttpRequest.BodyPublishers.ofString("{\"id\":\"" + id + "\",\"v\":\"" + version + "\"}")).build();
-		// Sonuç önemsiz: sunucuya ulaşılamazsa oyun etkilenmez, bir sonraki aralıkta yeniden denenir
-		client.sendAsync(request, HttpResponse.BodyHandlers.discarding()).exceptionally(error -> null);
+				.POST(HttpRequest.BodyPublishers.ofString("{\"id\":\"" + id + "\",\"v\":\"" + version + "\",\"on\":" + joined + "}")).build();
+		// Sunucuya ulaşılamazsa oyun etkilenmez
+		queue = queue.thenCompose(done -> client.sendAsync(request, HttpResponse.BodyHandlers.discarding()))
+				.handle((response, error) -> {
+					if (joined && online && (error != null || response.statusCode() >= 500)) {
+						retryAt = System.currentTimeMillis() + RETRY_MILLIS;
+						online = false;
+					}
+					return null;
+				});
 	}
 
 	private static Path file() {
@@ -99,11 +151,7 @@ public final class UserCount {
 	public static void resetForTest() throws IOException {
 		Files.deleteIfExists(file());
 		id = null;
-		nextSend = 0;
-	}
-
-	/** Testler için: bir sonraki sinyali beklemeden gönderilebilir yapar. */
-	public static void dueForTest() {
-		nextSend = 0;
+		online = false;
+		retryAt = 0;
 	}
 }

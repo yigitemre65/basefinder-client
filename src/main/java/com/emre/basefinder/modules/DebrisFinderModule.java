@@ -14,6 +14,7 @@ import com.emre.basefinder.scan.ChunkTracker;
 import com.emre.basefinder.setting.BooleanSetting;
 import com.emre.basefinder.setting.ColorSetting;
 import com.emre.basefinder.setting.IntSetting;
+import com.emre.basefinder.util.AlertSounds;
 import com.mojang.blaze3d.platform.InputConstants;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
@@ -26,7 +27,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -280,7 +280,7 @@ public class DebrisFinderModule extends Module implements ChunkTracker.Listener 
 		String others = newBlocks > 1 ? " §7+" + (newBlocks - 1) : "";
 		Toasts.show(TITLE, Lang.t("Kalıntı: §e") + BlockPos.getX(block) + " " + BlockPos.getY(block) + " " + BlockPos.getZ(block) + others,
 				blockColor.get());
-		player.playSound(SoundEvents.EXPERIENCE_ORB_PICKUP, 0.6F, 1.0F);
+		AlertSounds.play(AlertSounds.Alert.DEBRIS);
 	}
 
 	private List<HudList.Line> buildHudLines(LocalPlayer player) {

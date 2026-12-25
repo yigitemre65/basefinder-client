@@ -6,10 +6,10 @@ import com.emre.basefinder.module.Module;
 import com.emre.basefinder.render.Toasts;
 import com.emre.basefinder.setting.BooleanSetting;
 import com.emre.basefinder.setting.IntSetting;
+import com.emre.basefinder.util.AlertSounds;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Items;
 
@@ -130,7 +130,7 @@ public class NotificationsModule extends Module {
 	private void notify(LocalPlayer player, String text, int color) {
 		Toasts.showCorner(TITLE, text, color);
 		if (sound.get()) {
-			player.playSound(SoundEvents.NOTE_BLOCK_PLING.value(), 1.0F, color == COLOR_NO_TOTEM ? 0.7F : 1.4F);
+			AlertSounds.play(color == COLOR_NO_TOTEM ? AlertSounds.Alert.NO_TOTEM : AlertSounds.Alert.TOTEM_POP);
 		}
 	}
 

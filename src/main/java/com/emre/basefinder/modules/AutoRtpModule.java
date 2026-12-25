@@ -12,6 +12,7 @@ import com.emre.basefinder.scan.SiteType;
 import com.emre.basefinder.setting.BlockListSetting;
 import com.emre.basefinder.setting.IntSetting;
 import com.emre.basefinder.setting.StringSetting;
+import com.emre.basefinder.util.AlertSounds;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
@@ -20,7 +21,6 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.SectionPos;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -269,7 +269,7 @@ public class AutoRtpModule extends Module implements ChunkTracker.Listener {
 		setEnabled(false);
 		lastResult = reason;
 		Toasts.show(TITLE, reason, color);
-		player.playSound(SoundEvents.PLAYER_LEVELUP, 1.0F, color == COLOR_FOUND ? 1.0F : 0.6F);
+		AlertSounds.play(color == COLOR_FOUND ? AlertSounds.Alert.RTP_FOUND : AlertSounds.Alert.RTP_STOPPED);
 	}
 
 	/** Testler için: son çalışmanın neden durduğu. */

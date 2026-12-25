@@ -1,6 +1,7 @@
 package com.emre.basefinder.test;
 
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl;
+import com.emre.basefinder.util.AlertSounds;
 import com.emre.basefinder.modules.AutoRtpModule;
 import com.emre.basefinder.modules.pvp.PearlChaseModule;
 import com.emre.basefinder.gui.SiteMapScreen;
@@ -207,12 +208,13 @@ public class BaseFinderClientTest implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
+		WorldCloseGuard.start(context.computeOnClient(mc -> Thread.currentThread()));
 		// gradlew runClientGameTest -PonlyTest=izler: sadece o bölüm çalışır (tam test ~4 dk sürüyor)
 		String only = System.getProperty("basefinder.onlyTest");
 		// Test istemcisi en_us açılıyor; metin kontrolleri Türkçe yazıldı, İngilizce ayrı bölümde denenir
 		Lang.force(Lang.MODE_TURKISH);
 		if ("lang".equals(only)) {
-			testLanguage();
+			context.runOnClient(mc -> testLanguage());
 			try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
 				singleplayer.getConnection().waitForChunksRender();
 				testLanguageScreens(context);
@@ -224,6 +226,21 @@ public class BaseFinderClientTest implements FabricClientGameTest {
 			try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
 				singleplayer.getConnection().waitForChunksRender();
 				testUserCount(context);
+			}
+			return;
+		}
+		// Uyarı ezgilerini kulakla dinlemek için: her birini adı ve ne zaman çıktığıyla sırayla çalar
+		if ("sesgoster".equals(only)) {
+			try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
+				singleplayer.getConnection().waitForChunksRender();
+				showAlertSounds(context, singleplayer.getServer());
+			}
+			return;
+		}
+		if ("ses".equals(only)) {
+			try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
+				singleplayer.getConnection().waitForChunksRender();
+				testAlertSounds(context);
 			}
 			return;
 		}
@@ -481,7 +498,7 @@ public class BaseFinderClientTest implements FabricClientGameTest {
 			}
 			return;
 		}
-		testLanguage();
+		context.runOnClient(mc -> testLanguage());
 		testDonutLedger();
 		testMarket();
 		testAfkGuard();
@@ -585,6 +602,8 @@ public class BaseFinderClientTest implements FabricClientGameTest {
 			closeModuleListFromGui(context);
 
 			testDonutModules(context, singleplayer);
+			// Menüyü açık bir kartla bırakır; menü testinden sonra çalışmalı
+			testAlertSounds(context);
 		}
 	}
 
@@ -3818,8 +3837,143 @@ public class BaseFinderClientTest implements FabricClientGameTest {
 		}
 	}
 
+	private static void showAlertSounds(ClientGameTestContext context, TestServerContext server) {
+		server.runCommand("title @a times 0 75 5");
+		for (AlertSounds.Alert alert : AlertSounds.Alert.values()) {
+			String when = switch (alert) {
+				case LARGE_BASE -> "60 puan ve üstü base bulununca";
+				case BASE -> "20-59 puanlık base bulununca";
+				case CAMP -> "8-19 puanlık kamp bulununca";
+				case PLACE -> "Köy, spawner, tarla gibi yer bulununca";
+				case BASTION -> "İlk kez görülen bastion bulununca";
+				case OLD_BASTION -> "Daha önce bulduğun bastion görününce";
+				case DEBRIS -> "Ancient debris bulununca";
+				case SPECIAL_CHUNK -> "Özel chunk izi bulununca";
+				case SALE -> "DonutSMP'de eşyan satılınca";
+				case ARRIVAL -> "Av hedefine ya da waypoint'e yaklaşınca";
+				case RTP_FOUND -> "Auto RTP base bulup durunca";
+				case RTP_STOPPED -> "Auto RTP başka sebeple durunca";
+				case TOTEM_POP -> "Totemin patlayınca, yedeğin varsa";
+				case NO_TOTEM -> "Elinde totem kalmayınca";
+				case PLAYER -> "Yakına bir oyuncu gelince";
+				case STAFF -> "Yetkili uyarısı gelince";
+				case TELEPORT_TRAP -> "Biri seni kendi yanına çağırınca";
+				case DURABILITY -> "Eşyan kırılmak üzereyken";
+				case WEATHER -> "Yağmur ya da fırtına başlayıp bitince";
+			};
+			server.runCommand("title @a subtitle \"" + when + "\"");
+			server.runCommand("title @a title \"" + alert.label() + "\"");
+			context.waitTicks(10);
+			context.runOnClient(mc -> AlertSounds.preview(alert));
+			context.waitTicks(75);
+			if (alert == AlertSounds.Alert.LARGE_BASE) {
+				context.takeScreenshot("sesgoster");
+			}
+		}
+	}
+
+	/** Uyarı ezgileri: hepsi sonuna kadar çalar; tehlike diğerlerini keser, yinelenen ve kapatılan uyarı çalmaz. */
+	private static void testAlertSounds(ClientGameTestContext context) {
+		if (!context.computeOnClient(mc -> find("alertsounds").isEnabled())) {
+			throw new AssertionError("Uyarı Sesleri varsayılan olarak açık değil");
+		}
+		// Gerçek uyarılar (totem hatırlatması gibi) ezgilerin arasına girmesin
+		List<String> others = context.computeOnClient(mc -> {
+			List<String> on = ModuleManager.instance().all().stream().filter(m -> m.isEnabled() && !m.id().equals("alertsounds")).map(Module::id).toList();
+			on.forEach(id -> find(id).setEnabled(false));
+			return on;
+		});
+		for (AlertSounds.Alert alert : AlertSounds.Alert.values()) {
+			context.runOnClient(mc -> {
+				AlertSounds.resetForTest();
+				AlertSounds.play(alert);
+			});
+			for (int tick = 0; tick < 25 && context.computeOnClient(mc -> AlertSounds.playing() != null); tick++) {
+				context.waitTick();
+			}
+			int notes = context.computeOnClient(mc -> AlertSounds.playing() == null ? AlertSounds.playedNotes() : -1);
+			if (notes < 2) {
+				throw new AssertionError(alert + " ezgisi tam çalmadı: " + notes + ", çalan " + context.computeOnClient(mc -> AlertSounds.playing() + " " + AlertSounds.waiting()));
+			}
+		}
+		String failure = context.computeOnClient(mc -> {
+			AlertSounds.resetForTest();
+			AlertSounds.play(AlertSounds.Alert.BASE);
+			AlertSounds.play(AlertSounds.Alert.BASE);
+			AlertSounds.play(AlertSounds.Alert.SALE);
+			AlertSounds.play(AlertSounds.Alert.BASTION);
+			if (AlertSounds.playing() != AlertSounds.Alert.BASE
+					|| !AlertSounds.waiting().equals(List.of(AlertSounds.Alert.BASTION, AlertSounds.Alert.SALE))) {
+				return "sıra yanlış: " + AlertSounds.playing() + " " + AlertSounds.waiting();
+			}
+			AlertSounds.play(AlertSounds.Alert.STAFF);
+			if (AlertSounds.playing() != AlertSounds.Alert.STAFF) {
+				return "tehlike sesi diğerini kesmedi: " + AlertSounds.playing();
+			}
+			AlertSounds.resetForTest();
+			ChoiceSetting sale = (ChoiceSetting) find("alertsounds").settings().stream().filter(s -> s.id().equals("sale")).findFirst().orElseThrow();
+			ChoiceSetting all = (ChoiceSetting) find("alertsounds").settings().stream().filter(s -> s.id().equals("all")).findFirst().orElseThrow();
+			for (AlertSounds.Mode mode : List.of(AlertSounds.Mode.CLASSIC, AlertSounds.Mode.OFF)) {
+				sale.cycle(true);
+				AlertSounds.resetForTest();
+				AlertSounds.play(AlertSounds.Alert.SALE);
+				if (AlertSounds.playing() != null) {
+					return mode + " seçiliyken ezgi çaldı";
+				}
+				AlertSounds.play(AlertSounds.Alert.BASE);
+				if (AlertSounds.playing() != AlertSounds.Alert.BASE) {
+					return "bir uyarının ayarı diğerini etkiledi";
+				}
+			}
+			if (!all.display().equals(Lang.t("Karışık"))) {
+				return "farklı ayarlarda Karışık yazmadı: " + all.display();
+			}
+			// Karışıkken ilk tık hepsini yeni ezgiye alır, sonraki iki tık varsayılan sese ve kapalıya
+			all.cycle(true);
+			all.cycle(true);
+			all.cycle(true);
+			if (!sale.display().equals(Lang.t("Kapalı")) || !all.display().equals(Lang.t("Kapalı"))) {
+				return "Tüm uyarılar hepsini değiştirmedi: " + sale.display() + " " + all.display();
+			}
+			all.reset();
+			AlertSounds.resetForTest();
+			find("alertsounds").setEnabled(false);
+			AlertSounds.play(AlertSounds.Alert.BASE);
+			boolean tune = AlertSounds.playing() != null;
+			find("alertsounds").setEnabled(true);
+			return tune ? "modül kapalıyken ezgi çaldı" : null;
+		});
+		if (failure != null) {
+			throw new AssertionError("Uyarı Sesleri: " + failure);
+		}
+		// Menüden: satıra tıklayınca o uyarı varsayılan sese geçer ve duyulur
+		context.getInput().pressKey(InputConstants.KEY_RSHIFT);
+		context.waitForScreen(ClickGuiScreen.class);
+		context.runOnClient(mc -> ((ClickGuiScreen) mc.gui.screen()).useGlass(false));
+		context.waitTicks(2);
+		context.getInput().typeChars("Uyarı Sesleri");
+		context.waitTicks(5);
+		clickGui(context, screen -> screen.cardPoint(0), RIGHT_BUTTON);
+		context.waitTicks(10);
+		clickGui(context, screen -> screen.settingPoint(3), LEFT_BUTTON);
+		context.waitTicks(5);
+		context.takeScreenshot("uyari_sesleri");
+		String chosen = context.computeOnClient(mc -> {
+			var setting = find("alertsounds").settings().get(3);
+			String text = setting.id() + " " + setting.display();
+			setting.reset();
+			return text;
+		});
+		context.setScreen(() -> null);
+		context.runOnClient(mc -> others.forEach(id -> find(id).setEnabled(true)));
+		if (!chosen.equals("large_base Varsayılan ses")) {
+			throw new AssertionError("Uyarı Sesleri menüden değişmedi: " + chosen);
+		}
+		System.out.println("[ses] tamam");
+	}
+
 	/**
-	 * Kullanıcı sayımı: sinyalde yalnızca numara ve sürüm vardır, numara aynı kalır,
+	 * Kullanıcı sayımı: girişte bir sinyal gider, dünyada kalınca yenisi gitmez, çıkınca aynı numarayla çıkış sinyali gider;
 	 * modül kapalıyken hiçbir şey gönderilmez.
 	 */
 	private static void testUserCount(ClientGameTestContext context) {
@@ -3850,21 +4004,29 @@ public class BaseFinderClientTest implements FabricClientGameTest {
 				System.setProperty("basefinder.countUrl", "http://127.0.0.1:" + server.getAddress().getPort() + "/ping");
 			});
 			context.waitTicks(40);
-			if (bodies.size() != 1 || !bodies.get(0).matches("\\{\"id\":\"[0-9a-f-]{36}\",\"v\":\"[^\"]+\"\\}")) {
-				throw new AssertionError("Beklenmeyen sinyal: " + bodies);
+			if (bodies.size() != 1 || !bodies.get(0).matches("\\{\"id\":\"[0-9a-f-]{36}\",\"v\":\"[^\"]+\",\"on\":true\\}")) {
+				throw new AssertionError("Beklenmeyen giriş sinyali: " + bodies);
 			}
-			context.runOnClient(mc -> com.emre.basefinder.util.UserCount.dueForTest());
+			String left = bodies.get(0).replace("\"on\":true", "\"on\":false");
+			context.waitTicks(100);
+			if (bodies.size() != 1) {
+				throw new AssertionError("Dünyada kalınca yeni sinyal gitti: " + bodies);
+			}
+			// Dünyadayken kapatınca tek çıkış sinyali gider, sonra susar
+			context.runOnClient(mc -> find("usercount").setEnabled(false));
 			context.waitTicks(40);
-			if (bodies.size() != 2 || !bodies.get(1).equals(bodies.get(0))) {
-				throw new AssertionError("İkinci sinyal aynı numarayla gitmedi: " + bodies);
+			if (bodies.size() != 2 || !bodies.get(1).equals(left)) {
+				throw new AssertionError("Çıkış sinyali yanlış: " + bodies);
 			}
+			// Giriş ve hemen ardından çıkış sırayla ulaşmalı
 			context.runOnClient(mc -> {
+				find("usercount").setEnabled(true);
+				com.emre.basefinder.util.UserCount.tick(mc);
 				find("usercount").setEnabled(false);
-				com.emre.basefinder.util.UserCount.dueForTest();
 			});
 			context.waitTicks(40);
-			if (bodies.size() != 2) {
-				throw new AssertionError("Modül kapalıyken sinyal gitti: " + bodies);
+			if (bodies.size() != 4 || !bodies.get(2).equals(bodies.get(0)) || !bodies.get(3).equals(left)) {
+				throw new AssertionError("Hızlı giriş çıkış sırası yanlış: " + bodies);
 			}
 			System.out.println("[sayim] tamam: " + bodies.get(0));
 		} finally {

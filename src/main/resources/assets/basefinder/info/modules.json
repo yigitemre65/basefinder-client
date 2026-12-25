@@ -400,7 +400,11 @@
 		"en": "Alerts you when rain or a thunderstorm starts and ends, with an optional sound.\nWeather changes in the first seconds after joining are ignored."
 	},
 	"usercount": {
-		"tr": "Modu kaç kişinin kullandığını saymak için sen bir dünyadayken 5 dakikada bir küçük bir sinyal gönderir. Sinyalde yalnızca bu kuruluma özel rastgele bir numara ve mod sürümü vardır.\nAdın, sunucun, koordinatların, base'lerin ve ayarların gönderilmez. Kapatınca hiçbir şey gönderilmez.",
-		"en": "Sends a small signal every 5 minutes while you are in a world, to count how many people use the mod. It contains only a random number for this installation and the mod version.\nYour name, server, coordinates, bases and settings are not sent. When this is off, nothing is sent."
+		"tr": "Modu kaç kişinin kullandığını saymak için sen bir dünyaya ya da sunucuya girince ve çıkınca birer küçük sinyal gönderir. Sinyalde yalnızca bu kuruluma özel rastgele bir numara, mod sürümü ve girdiğin ya da çıktığın bilgisi vardır.\nAdın, sunucun, koordinatların, base'lerin ve ayarların gönderilmez. Dünyadayken kapatırsan son bir çıkış sinyali gider, sonra hiçbir şey gönderilmez.",
+		"en": "Sends a small signal when you join a world or server and one when you leave, to count how many people use the mod. It contains only a random number for this installation, the mod version and whether you joined or left.\nYour name, server, coordinates, bases and settings are not sent. If you turn this off while in a world, one last leave signal is sent, then nothing more."
+	},
+	"alertsounds": {
+		"tr": "Modüllerin uyarı seslerine ayrı ezgiler verir: yer bulununca yükselen, tehlikede sert ya da alçalan bir ezgi duyarsın. Tehlike sesi diğerlerini keser; aynı uyarı kısa sürede yinelenirse bir kez çalar.\nHer uyarı için Yeni ezgi, Varsayılan ses ya da Kapalı seçilir; Tüm uyarılar hepsini birden değiştirir. Dinle ayarına her tıklayışta sıradaki uyarı çalar. Bir modülün kendi ses ayarı kapalıysa o modül yine sessizdir. Bunu kapatırsan hepsi varsayılan sesini çalar.",
+		"en": "Gives module alerts their own short tunes: rising when a place is found, sharp or falling when there is danger. Danger sounds interrupt the others, and an alert repeated within a short time plays once.\nSet each alert to New tune, Default sound or Off; All alerts changes them together. Each click on Listen plays the next alert. A module whose own sound setting is off stays silent. If you turn this off, every alert uses its default sound."
 	}
 }

@@ -6,9 +6,9 @@ import com.emre.basefinder.module.Category;
 import com.emre.basefinder.module.Module;
 import com.emre.basefinder.render.Toasts;
 import com.emre.basefinder.setting.BooleanSetting;
+import com.emre.basefinder.util.AlertSounds;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.sounds.SoundEvents;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -74,7 +74,7 @@ public class WeatherNotifierModule extends Module {
 	private void notify(Minecraft mc, String text, int color) {
 		Toasts.show("Weather Notifier", text, color);
 		if (sound.get()) {
-			mc.player.playSound(SoundEvents.NOTE_BLOCK_CHIME.value(), 1.0F, 1.2F);
+			AlertSounds.play(AlertSounds.Alert.WEATHER);
 		}
 	}
 }

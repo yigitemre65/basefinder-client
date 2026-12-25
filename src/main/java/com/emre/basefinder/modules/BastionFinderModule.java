@@ -17,6 +17,7 @@ import com.emre.basefinder.scan.ChunkTracker;
 import com.emre.basefinder.setting.BooleanSetting;
 import com.emre.basefinder.setting.ColorSetting;
 import com.emre.basefinder.setting.IntSetting;
+import com.emre.basefinder.util.AlertSounds;
 import com.mojang.blaze3d.platform.InputConstants;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
@@ -27,7 +28,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -275,7 +275,7 @@ public class BastionFinderModule extends Module implements ChunkTracker.Listener
 					: "§a" + Lang.t("Yeni bastion") + "§r";
 			Toasts.show(TITLE, age + ": §e" + firstNew.centerX() + " " + firstNew.centerZ() + "§r, " + Lang.count(firstNew.chests().size(), " sandık") + others,
 					bastionColor.get());
-			player.playSound(SoundEvents.EXPERIENCE_ORB_PICKUP, 0.6F, firstSeen.isOld() ? 0.6F : 1.0F);
+			AlertSounds.play(firstSeen.isOld() ? AlertSounds.Alert.OLD_BASTION : AlertSounds.Alert.BASTION);
 		}
 	}
 

@@ -8,13 +8,13 @@ import com.emre.basefinder.render.Compass;
 import com.emre.basefinder.render.HudList;
 import com.emre.basefinder.render.Toasts;
 import com.emre.basefinder.setting.BooleanSetting;
+import com.emre.basefinder.util.AlertSounds;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -111,7 +111,7 @@ public class PlayerAlertModule extends Module {
 					+ player.getBlockX() + " " + player.getBlockY() + " " + player.getBlockZ(), COLOR_PLAYER);
 		}
 		if (sound.get()) {
-			self.playSound(SoundEvents.NOTE_BLOCK_PLING.value(), 0.8F, 0.6F);
+			AlertSounds.play(AlertSounds.Alert.PLAYER);
 		}
 	}
 

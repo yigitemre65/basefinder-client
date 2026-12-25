@@ -36,11 +36,11 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import com.emre.basefinder.gui.GlassHud;
 import com.emre.basefinder.gui.GlassMotion;
+import com.emre.basefinder.util.AlertSounds;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.SectionPos;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.state.BlockState;
@@ -362,7 +362,7 @@ public class BaseFinderModule extends Module implements ChunkTracker.Listener {
 			double dz = hunt.z() + 0.5 - player.getZ();
 			if (dx * dx + dz * dz <= TARGET_ARRIVAL * TARGET_ARRIVAL) {
 				Toasts.show("Base Finder", Lang.t("Hedefe vardın: ") + hunt.label(), hunt.color());
-				player.playSound(SoundEvents.EXPERIENCE_ORB_PICKUP, 0.6F, 1.4F);
+				AlertSounds.play(AlertSounds.Alert.ARRIVAL);
 				HuntTarget.clear();
 				targetAim = null;
 				return;
@@ -429,7 +429,12 @@ public class BaseFinderModule extends Module implements ChunkTracker.Listener {
 					base ? best.score() : 0, noticeSeconds.get(), noticePlace.get() == 1);
 		}
 		if (noticeSound.get()) {
-			player.playSound(SoundEvents.EXPERIENCE_ORB_PICKUP, 0.6F, 1.0F);
+			AlertSounds.play(switch (best.type()) {
+				case LARGE_BASE -> AlertSounds.Alert.LARGE_BASE;
+				case BASE -> AlertSounds.Alert.BASE;
+				case CAMP -> AlertSounds.Alert.CAMP;
+				default -> AlertSounds.Alert.PLACE;
+			});
 		}
 	}
 

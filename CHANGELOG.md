@@ -3,6 +3,17 @@
 All notable changes to the mod are listed here, newest first. Downloads are on the
 [Releases page](https://github.com/yigitemre65/basefinder-client/releases).
 
+## 1.0.5-beta - 2026-12-25
+
+### Added
+- **Alert Sounds**: each alert now has its own short tune, so you can tell a large base, a bastion, a sale or a staff warning apart
+  without looking. Danger alerts interrupt the others. Set each alert to its new tune, the default sound or off in
+  Misc > Alert Sounds.
+
+### Changed
+- **User Count**: the mod no longer sends a signal every 5 minutes. It sends one when you join a world or server and one when you
+  leave. The signal contains the same random number and mod version, plus whether you joined or left.
+
 ## 1.0.4-beta - 2026-12-25
 
 ### Added

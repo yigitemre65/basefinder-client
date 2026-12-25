@@ -7,12 +7,12 @@ import com.emre.basefinder.render.HudList;
 import com.emre.basefinder.render.Toasts;
 import com.emre.basefinder.setting.BooleanSetting;
 import com.emre.basefinder.setting.IntSetting;
+import com.emre.basefinder.util.AlertSounds;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 
@@ -97,7 +97,7 @@ public class DurabilityModule extends Module {
 					player.sendOverlayMessage(Component.literal("§c" + warning));
 				}
 				if (sound.get()) {
-					player.playSound(SoundEvents.ITEM_BREAK.value(), 0.7F, 1.0F);
+					AlertSounds.play(AlertSounds.Alert.DURABILITY);
 				}
 			}
 		}
