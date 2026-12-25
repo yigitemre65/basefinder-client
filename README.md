@@ -15,7 +15,7 @@
 [![Download basefinder-1.0.4-beta.jar](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_DOWNLOAD-basefinder--1.0.4--beta.jar-2ea44f?style=for-the-badge)](https://github.com/yigitemre65/basefinder-client/releases/download/v1.0.4-beta/basefinder-1.0.4-beta.jar)
 [![VirusTotal: 0/55 clean](https://img.shields.io/badge/VirusTotal-0%2F55_clean-brightgreen?style=for-the-badge&logo=virustotal)](https://www.virustotal.com/gui/file/cdbb91fdb56499d35acbf1e151946eb10d817a8622015564e7bf4dd94d5bee69)
 
-[Website](https://yigitemre65.github.io/basefinder-client/) ·
+[Website](https://basefinder.basefinder-client.workers.dev/) ·
 [Discord](https://discord.gg/7cTvf3f2k6) ·
 [YouTube](https://www.youtube.com/@basefinderclient) ·
 [All releases](https://github.com/yigitemre65/basefinder-client/releases) ·
