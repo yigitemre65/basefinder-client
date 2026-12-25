@@ -398,5 +398,9 @@
 	"weathernotifier": {
 		"tr": "Yağmur ya da fırtına başlayınca ve bitince haber verir; istersen ses de çalar.\nSunucuya girdikten sonraki ilk saniyelerdeki hava değişimi sayılmaz.",
 		"en": "Alerts you when rain or a thunderstorm starts and ends, with an optional sound.\nWeather changes in the first seconds after joining are ignored."
+	},
+	"usercount": {
+		"tr": "Modu kaç kişinin kullandığını saymak için sen bir dünyadayken 5 dakikada bir küçük bir sinyal gönderir. Sinyalde yalnızca bu kuruluma özel rastgele bir numara ve mod sürümü vardır.\nAdın, sunucun, koordinatların, base'lerin ve ayarların gönderilmez. Kapatınca hiçbir şey gönderilmez.",
+		"en": "Sends a small signal every 5 minutes while you are in a world, to count how many people use the mod. It contains only a random number for this installation and the mod version.\nYour name, server, coordinates, bases and settings are not sent. When this is off, nothing is sent."
 	}
 }

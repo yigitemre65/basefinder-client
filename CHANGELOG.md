@@ -3,6 +3,13 @@
 All notable changes to the mod are listed here, newest first. Downloads are on the
 [Releases page](https://github.com/yigitemre65/basefinder-client/releases).
 
+## 1.0.4-beta - 2026-12-25
+
+### Added
+- **User Count**: the mod sends an anonymous signal every 5 minutes while you are in a world, so the developer can see how many
+  people use it. It contains only a random number for your installation and the mod version. On by default; turn it off in
+  Misc > User Count.
+
 ## 1.0.3-beta - 2026-12-24
 
 ### Added

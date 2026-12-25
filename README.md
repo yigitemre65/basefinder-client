@@ -12,8 +12,8 @@
 ![Fabric Loader 0.19.5+](https://img.shields.io/badge/Fabric_Loader-0.19.5%2B-dbd0b4)
 ![Java 25+](https://img.shields.io/badge/Java-25%2B-e76f00)
 
-[![Download basefinder-1.0.3-beta.jar](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_DOWNLOAD-basefinder--1.0.3--beta.jar-2ea44f?style=for-the-badge)](https://github.com/yigitemre65/basefinder-client/releases/download/v1.0.3-beta/basefinder-1.0.3-beta.jar)
-[![VirusTotal: 0/64 clean](https://img.shields.io/badge/VirusTotal-0%2F64_clean-brightgreen?style=for-the-badge&logo=virustotal)](https://www.virustotal.com/gui/file/b5ac7d99117f8424ea3018b0d65471ca8f2530ef969a6490e7fd2aee16b6bc99)
+[![Download basefinder-1.0.4-beta.jar](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_DOWNLOAD-basefinder--1.0.4--beta.jar-2ea44f?style=for-the-badge)](https://github.com/yigitemre65/basefinder-client/releases/download/v1.0.4-beta/basefinder-1.0.4-beta.jar)
+[![VirusTotal: 0/55 clean](https://img.shields.io/badge/VirusTotal-0%2F55_clean-brightgreen?style=for-the-badge&logo=virustotal)](https://www.virustotal.com/gui/file/cdbb91fdb56499d35acbf1e151946eb10d817a8622015564e7bf4dd94d5bee69)
 
 [Website](https://yigitemre65.github.io/basefinder-client/) ·
 [Discord](https://discord.gg/7cTvf3f2k6) ·
@@ -110,7 +110,7 @@ BaseFinder is client-side only. It does not need to be installed on the server.
 
 1. Install [Fabric Loader](https://fabricmc.net/use/installer/) for Minecraft 26.3.
 2. Put [Fabric API](https://modrinth.com/mod/fabric-api) and
-   [basefinder-1.0.3-beta.jar](https://github.com/yigitemre65/basefinder-client/releases/download/v1.0.3-beta/basefinder-1.0.3-beta.jar)
+   [basefinder-1.0.4-beta.jar](https://github.com/yigitemre65/basefinder-client/releases/download/v1.0.4-beta/basefinder-1.0.4-beta.jar)
    into `.minecraft/mods`.
 3. Start the game and press `Right Shift` to open the **ClickGUI**. The **Info** page there explains every module in detail.
 
@@ -121,20 +121,22 @@ Your settings and saved bases are kept.
 
 **Only download the mod from this GitHub page.** Jars sent to you in DMs or posted on other sites are not official.
 
-The release jar was scanned on VirusTotal: **0 of 64 antivirus engines flagged it**
-([full report](https://www.virustotal.com/gui/file/b5ac7d99117f8424ea3018b0d65471ca8f2530ef969a6490e7fd2aee16b6bc99)).
+The release jar was scanned on VirusTotal: **0 of 55 antivirus engines flagged it**
+([full report](https://www.virustotal.com/gui/file/cdbb91fdb56499d35acbf1e151946eb10d817a8622015564e7bf4dd94d5bee69)).
 To check that your download is the official file, compare its SHA-256 hash:
 
 ```
-b5ac7d99117f8424ea3018b0d65471ca8f2530ef969a6490e7fd2aee16b6bc99  basefinder-1.0.3-beta.jar
+cdbb91fdb56499d35acbf1e151946eb10d817a8622015564e7bf4dd94d5bee69  basefinder-1.0.4-beta.jar
 ```
 
-On Windows: `certutil -hashfile basefinder-1.0.3-beta.jar SHA256`
+On Windows: `certutil -hashfile basefinder-1.0.4-beta.jar SHA256`
 
 ## Privacy and network use
 
-- **No telemetry.** The mod does not send your coordinates, saved bases or settings to the developer.
-- **One web service.** Apart from the Minecraft server you play on, the mod's own code only contacts the DonutSMP API
+- **Anonymous user count.** Since 1.0.4-beta the mod sends a small signal to the developer every 5 minutes while you are in a
+  world, to count how many people use it. It contains only a random number for your installation and the mod version, never
+  your name, server, coordinates, saved bases or settings. The counter does not store your IP address. Turn it off with **Misc > User Count**.
+- **One other web service.** Apart from that and the Minecraft server you play on, the mod only contacts the DonutSMP API
   (`api.donutsmp.net`). It does this only while the **Market** module is on and you have entered your own API key.
 - **Links open only when you click them.** The Discord button asks for confirmation before it opens your browser.
 - **Your data stays on your computer**, in `.minecraft/config/basefinder.properties` and `.minecraft/config/basefinder/`.

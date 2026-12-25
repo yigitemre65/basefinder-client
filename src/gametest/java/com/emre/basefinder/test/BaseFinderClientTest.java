@@ -220,6 +220,13 @@ public class BaseFinderClientTest implements FabricClientGameTest {
 			}
 			return;
 		}
+		if ("sayim".equals(only)) {
+			try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
+				singleplayer.getConnection().waitForChunksRender();
+				testUserCount(context);
+			}
+			return;
+		}
 		if ("hiz".equals(only)) {
 			try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
 				singleplayer.getConnection().waitForChunksRender();
@@ -3808,6 +3815,63 @@ public class BaseFinderClientTest implements FabricClientGameTest {
 			context.waitForScreen(null);
 		} finally {
 			Lang.force(Lang.MODE_TURKISH);
+		}
+	}
+
+	/**
+	 * Kullanıcı sayımı: sinyalde yalnızca numara ve sürüm vardır, numara aynı kalır,
+	 * modül kapalıyken hiçbir şey gönderilmez.
+	 */
+	private static void testUserCount(ClientGameTestContext context) {
+		List<String> bodies = new java.util.concurrent.CopyOnWriteArrayList<>();
+		com.sun.net.httpserver.HttpServer server;
+		try {
+			server = com.sun.net.httpserver.HttpServer.create(new java.net.InetSocketAddress("127.0.0.1", 0), 0);
+		} catch (java.io.IOException e) {
+			throw new AssertionError("Test sunucusu açılamadı", e);
+		}
+		server.createContext("/ping", exchange -> {
+			bodies.add(new String(exchange.getRequestBody().readAllBytes(), java.nio.charset.StandardCharsets.UTF_8));
+			exchange.sendResponseHeaders(204, -1);
+			exchange.close();
+		});
+		server.start();
+		Lang.force(Lang.MODE_ENGLISH);
+		try {
+			if (!context.computeOnClient(mc -> find("usercount").isEnabled())) {
+				throw new AssertionError("Kullanıcı sayımı varsayılan olarak açık değil");
+			}
+			context.runOnClient(mc -> {
+				try {
+					com.emre.basefinder.util.UserCount.resetForTest();
+				} catch (java.io.IOException e) {
+					throw new java.io.UncheckedIOException(e);
+				}
+				System.setProperty("basefinder.countUrl", "http://127.0.0.1:" + server.getAddress().getPort() + "/ping");
+			});
+			context.waitTicks(40);
+			if (bodies.size() != 1 || !bodies.get(0).matches("\\{\"id\":\"[0-9a-f-]{36}\",\"v\":\"[^\"]+\"\\}")) {
+				throw new AssertionError("Beklenmeyen sinyal: " + bodies);
+			}
+			context.runOnClient(mc -> com.emre.basefinder.util.UserCount.dueForTest());
+			context.waitTicks(40);
+			if (bodies.size() != 2 || !bodies.get(1).equals(bodies.get(0))) {
+				throw new AssertionError("İkinci sinyal aynı numarayla gitmedi: " + bodies);
+			}
+			context.runOnClient(mc -> {
+				find("usercount").setEnabled(false);
+				com.emre.basefinder.util.UserCount.dueForTest();
+			});
+			context.waitTicks(40);
+			if (bodies.size() != 2) {
+				throw new AssertionError("Modül kapalıyken sinyal gitti: " + bodies);
+			}
+			System.out.println("[sayim] tamam: " + bodies.get(0));
+		} finally {
+			System.clearProperty("basefinder.countUrl");
+			context.runOnClient(mc -> find("usercount").setEnabled(true));
+			Lang.force(Lang.MODE_TURKISH);
+			server.stop(0);
 		}
 	}
 

@@ -800,7 +800,7 @@
 	"HUD Düzenleyici": "HUD Editor",
 	"BaseFinder Paneller": "BaseFinder Panels",
 	"Blok seç": "Choose blocks",
-	"SÜRÜM 1.0.3": "VERSION 1.0.3",
+	"SÜRÜM 1.0.4": "VERSION 1.0.4",
 	"dk": "m",
 	"\"Buraya ışınlan\" uyarısı": "\"Teleport here\" warning",
 	"Yer Altı İzleri": "Underground Signals",
@@ -1510,5 +1510,7 @@
 	"Nasıl": "How it",
 	"Çalışır?": "Works",
 	" modülün ayrıntılı açıklaması": " modules explained in detail",
-	"Bir modüle tıkla: ne yaptığını, nasıl çalıştığını ve sınırlarını oku.": "Click a module to read what it does, how it works and what its limits are."
+	"Bir modüle tıkla: ne yaptığını, nasıl çalıştığını ve sınırlarını oku.": "Click a module to read what it does, how it works and what its limits are.",
+	"Kullanıcı Sayımı": "User Count",
+	"Kaç kişinin kullandığını saymak için anonim sinyal gönderir; kapatınca hiçbir şey gönderilmez": "Sends an anonymous signal to count how many people use the mod; sends nothing when off"
 }

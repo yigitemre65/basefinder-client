@@ -82,5 +82,6 @@ public final class KryptonFeatures {
 		modules.register(new com.emre.basefinder.modules.NaturalChunksModule(tracker));
 		modules.register(new com.emre.basefinder.modules.RenderProbeModule(tracker));
 		modules.register(new com.emre.basefinder.modules.StreamerModeModule());
+		modules.register(new com.emre.basefinder.modules.misc.UserCountModule());
 	}
 }
