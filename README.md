@@ -6,13 +6,14 @@
 
 **Free Fabric mod for Minecraft Java 26.3 that finds hidden bases, stashes and bastions, plus PvP tools.**
 
+[![Download from the official website](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_DOWNLOAD-from_the_official_website-2ea44f?style=for-the-badge)](https://basefinder.basefinder-client.workers.dev/)
+
 [![Release](https://img.shields.io/github/v/release/yigitemre65/basefinder-client?include_prereleases&label=release&color=8b5cf6)](https://github.com/yigitemre65/basefinder-client/releases)
 ![Status: beta](https://img.shields.io/badge/status-beta-orange)
 ![Minecraft Java 26.3](https://img.shields.io/badge/Minecraft_Java-26.3-3c8527)
 ![Fabric Loader 0.19.5+](https://img.shields.io/badge/Fabric_Loader-0.19.5%2B-dbd0b4)
 ![Java 25+](https://img.shields.io/badge/Java-25%2B-e76f00)
 
-[![Download basefinder-1.0.5-beta.jar](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_DOWNLOAD-basefinder--1.0.5--beta.jar-2ea44f?style=for-the-badge)](https://github.com/yigitemre65/basefinder-client/releases/download/v1.0.5-beta/basefinder-1.0.5-beta.jar)
 [![VirusTotal: 0/64 clean](https://img.shields.io/badge/VirusTotal-0%2F64_clean-brightgreen?style=for-the-badge&logo=virustotal)](https://www.virustotal.com/gui/file/46ac932af321c4605996ae459841f9c9aa657e7c6ac482a2501a0352febe4fe8)
 
 [Website](https://basefinder.basefinder-client.workers.dev/) ·
