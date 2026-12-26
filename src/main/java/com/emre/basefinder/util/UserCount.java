@@ -24,8 +24,7 @@ import java.util.concurrent.TimeoutException;
  *
  * Gönderilen her şey: bu kuruluma özel rastgele bir numara, mod sürümü ve girdi/çıktı bilgisi. Oyuncu adı, sunucu,
  * koordinat, base ya da ayar gönderilmez. Sayım README'de, sitede ve modülün "Nasıl çalışır" sayfasında açıklanır; içerik
- * değişirse oralar da değişmeli. "Kullanıcı Sayımı" modülü kapatılınca oyuncu dünyadaysa son bir çıkış sinyali gider,
- * sonra hiçbir şey gönderilmez.
+ * değişirse oralar da değişmeli. Sayım kapatılamaz.
  */
 public final class UserCount {
 	/** Sayaç sunucusunun adresi. Boşsa hiçbir şey gönderilmez. */
@@ -51,7 +50,7 @@ public final class UserCount {
 	private UserCount() {
 	}
 
-	/** Modül açıkken her tick çağrılır; yalnızca durum değişince sinyal gönderir. */
+	/** Her tick çağrılır; yalnızca durum değişince sinyal gönderir. */
 	public static void tick(Minecraft mc) {
 		if (mc.player == null) {
 			leave();
@@ -81,7 +80,7 @@ public final class UserCount {
 		send(url, true);
 	}
 
-	/** Oyuncu dünyadan çıkınca ya da modül kapatılınca çağrılır; zaten çıkmışsa bir şey yapmaz. */
+	/** Oyuncu dünyadan çıkınca çağrılır; zaten çıkmışsa bir şey yapmaz. */
 	public static void leave() {
 		if (online) {
 			online = false;
@@ -110,8 +109,7 @@ public final class UserCount {
 		if (client == null) {
 			client = HttpClient.newBuilder().connectTimeout(TIMEOUT).build();
 		}
-		String version = FabricLoader.getInstance().getModContainer(BaseFinderClient.MOD_ID)
-				.map(mod -> mod.getMetadata().getVersion().getFriendlyString()).orElse("?");
+		String version = BaseFinderClient.version();
 		HttpRequest request = HttpRequest.newBuilder(URI.create(url)).timeout(TIMEOUT)
 				.header("Content-Type", "application/json").header("User-Agent", "BaseFinder")
 				.POST(HttpRequest.BodyPublishers.ofString("{\"id\":\"" + id + "\",\"v\":\"" + version + "\",\"on\":" + joined + "}")).build();

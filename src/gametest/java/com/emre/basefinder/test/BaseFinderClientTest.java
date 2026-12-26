@@ -319,6 +319,7 @@ public class BaseFinderClientTest implements FabricClientGameTest {
 			try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
 				singleplayer.getConnection().waitForChunksRender();
 				testXRayCavities(context, singleplayer.getServer());
+				testXRayEnclosedOre(context, singleplayer.getServer());
 			}
 			return;
 		}
@@ -780,6 +781,56 @@ public class BaseFinderClientTest implements FabricClientGameTest {
 		check(tunnel, "X-Ray 1x2 tuneli bulmadi");
 		check(naturalHidden, "X-Ray dogal boslugu kazilmis saydi");
 		check(naturalInAll, "X-Ray butun bosluklar kipinde dogal boslugu gostermedi");
+	}
+
+	/**
+	 * X-Ray (gömülü cevher): altı yanı deepslate ile kapalı elmas cevheri kafeslerin arasından görünmeli. Aynı sahne cevhersiz
+	 * de çekilir; ekranın ortasındaki elmas renkli pikseller karşılaştırılır.
+	 */
+	private static void testXRayEnclosedOre(ClientGameTestContext context, TestServerContext server) {
+		XRayModule module = (XRayModule) find("xray");
+		int[] chunk = context.computeOnClient(mc -> new int[] {mc.player.chunkPosition().x() + 2, mc.player.chunkPosition().z() + 2});
+		int x = chunk[0] * 16;
+		int z = chunk[1] * 16;
+		int y = -40;
+		String fill = "fill " + x + " " + y + " " + z + " " + (x + 14) + " " + (y + 10) + " " + (z + 10) + " ";
+		String ore = "setblock " + (x + 7) + " " + (y + 5) + " " + (z + 5) + " ";
+		server.runCommand(fill + "deepslate");
+		server.runCommand("gamemode spectator @a");
+		// Göz hizası (1.62) cevherin ortasına denk gelir
+		server.runCommand("tp @a " + (x + 7.5) + " " + (y + 5.5 - 1.62) + " " + (z - 4) + " 0 0");
+		context.waitTicks(SETTLE_TICKS);
+		context.runOnClient(mc -> module.setEnabled(true));
+		context.waitTicks(40);
+		int without = diamondPixels(context.takeScreenshot("xray_gomulu_yok"));
+		server.runCommand(ore + "deepslate_diamond_ore");
+		context.waitTicks(40);
+		int with = diamondPixels(context.takeScreenshot("xray_gomulu_elmas"));
+		context.runOnClient(mc -> module.setEnabled(false));
+		server.runCommand(fill + "air");
+		System.out.println("[xray] gomulu cevher: elmas pikseli " + without + " -> " + with);
+		check(with > without + 20, "X-Ray dort yani kapali cevheri cizmedi: " + without + " -> " + with);
+	}
+
+	/** Ekranın ortasındaki (yüksekliğin üçte biri kadar kare) camgöbeği pikseller. */
+	private static int diamondPixels(java.nio.file.Path screenshot) {
+		try {
+			java.awt.image.BufferedImage image = javax.imageio.ImageIO.read(screenshot.toFile());
+			int half = image.getHeight() / 6;
+			int count = 0;
+			for (int py = image.getHeight() / 2 - half; py < image.getHeight() / 2 + half; py++) {
+				for (int px = image.getWidth() / 2 - half; px < image.getWidth() / 2 + half; px++) {
+					int rgb = image.getRGB(px, py);
+					int r = rgb >> 16 & 255;
+					if ((rgb >> 8 & 255) > r + 40 && (rgb & 255) > r + 40) {
+						count++;
+					}
+				}
+			}
+			return count;
+		} catch (java.io.IOException e) {
+			throw new java.io.UncheckedIOException(e);
+		}
 	}
 
 	/** Tekil iz kuralı ve öneri sıralaması: dünya gerektirmeyen kısımlar. */
@@ -4012,26 +4063,24 @@ public class BaseFinderClientTest implements FabricClientGameTest {
 			if (bodies.size() != 1) {
 				throw new AssertionError("Dünyada kalınca yeni sinyal gitti: " + bodies);
 			}
-			// Dünyadayken kapatınca tek çıkış sinyali gider, sonra susar
-			context.runOnClient(mc -> find("usercount").setEnabled(false));
-			context.waitTicks(40);
-			if (bodies.size() != 2 || !bodies.get(1).equals(left)) {
-				throw new AssertionError("Çıkış sinyali yanlış: " + bodies);
-			}
-			// Giriş ve hemen ardından çıkış sırayla ulaşmalı
+			// Kapatılamaz: ne menü ve tuşun kullandığı yol ne de doğrudan çağrı kapatır, sinyal de gitmez
 			context.runOnClient(mc -> {
-				find("usercount").setEnabled(true);
-				com.emre.basefinder.util.UserCount.tick(mc);
 				find("usercount").setEnabled(false);
+				com.emre.basefinder.module.ModuleManager.instance().toggle(find("usercount"));
 			});
 			context.waitTicks(40);
-			if (bodies.size() != 4 || !bodies.get(2).equals(bodies.get(0)) || !bodies.get(3).equals(left)) {
-				throw new AssertionError("Hızlı giriş çıkış sırası yanlış: " + bodies);
+			if (!context.computeOnClient(mc -> find("usercount").isEnabled()) || bodies.size() != 1) {
+				throw new AssertionError("Kullanıcı sayımı kapatılabildi: " + bodies);
+			}
+			// Çıkış ve hemen ardından giriş sırayla ulaşmalı
+			context.runOnClient(mc -> com.emre.basefinder.util.UserCount.leave());
+			context.waitTicks(40);
+			if (bodies.size() != 3 || !bodies.get(1).equals(left) || !bodies.get(2).equals(bodies.get(0))) {
+				throw new AssertionError("Çıkış giriş sırası yanlış: " + bodies);
 			}
 			System.out.println("[sayim] tamam: " + bodies.get(0));
 		} finally {
 			System.clearProperty("basefinder.countUrl");
-			context.runOnClient(mc -> find("usercount").setEnabled(true));
 			Lang.force(Lang.MODE_TURKISH);
 			server.stop(0);
 		}

@@ -72,7 +72,7 @@ public class ConfigManager {
 			module.setFavorite(Boolean.parseBoolean(properties.getProperty(module.id() + ".favorite", "false")));
 			// Ayarlar önce yüklenir ki onEnable doğru değerleri görsün
 			if (module.persistsEnabled()) {
-				module.setEnabled(Boolean.parseBoolean(properties.getProperty(module.id() + ".enabled", String.valueOf(module.enabledByDefault()))));
+				module.setEnabled(module.alwaysOn() || Boolean.parseBoolean(properties.getProperty(module.id() + ".enabled", String.valueOf(module.enabledByDefault()))));
 			}
 		}
 	}

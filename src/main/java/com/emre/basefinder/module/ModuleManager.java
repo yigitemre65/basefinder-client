@@ -54,6 +54,13 @@ public class ModuleManager {
 	}
 
 	public void toggle(Module module) {
+		if (module.alwaysOn() && module.isEnabled()) {
+			Minecraft client = Minecraft.getInstance();
+			if (client.player != null) {
+				client.player.sendOverlayMessage(Component.literal(module.name() + ": " + Lang.t("§eher zaman açık")));
+			}
+			return;
+		}
 		module.setEnabled(!module.isEnabled());
 		changeListener.run();
 

@@ -48,7 +48,7 @@ public abstract class Module {
 	}
 
 	public void setEnabled(boolean enabled) {
-		if (this.enabled == enabled) {
+		if (this.enabled == enabled || !enabled && alwaysOn()) {
 			return;
 		}
 		this.enabled = enabled;
@@ -69,6 +69,11 @@ public abstract class Module {
 
 	/** Config'de kaydı olmayan (yeni eklenmiş ya da ilk kurulum) modül açık mı başlasın? */
 	public boolean enabledByDefault() {
+		return false;
+	}
+
+	/** Kapatılamayan modül: menü, tuş, komut ve eski config kaydı onu kapatamaz. */
+	public boolean alwaysOn() {
 		return false;
 	}
 

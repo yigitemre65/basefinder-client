@@ -80,8 +80,8 @@
 		"en": "Checks every chunk that arrives and draws a coloured square on its surface: green for natural, red for changed by players, yellow for weak traces, grey for natural structures such as villages or mineshafts. Good for seeing whether an area was visited while flying with an elytra.\nOnly green and red are shown by default. If the server hides deep layers, digging there cannot be known, so green does not guarantee untouched."
 	},
 	"xray": {
-		"tr": "Taş, deepslate ve toprak gibi dolu blokları içi boş kafes olarak çizer. Arazi saydamlaşır; mağara, tünel ve odalar tel kafes gibi görünür, cevher ve değerli bloklar normal çizilir.\nİstersen kazılmış görünen boşluklar kutuyla da işaretlenir. Yalnızca sunucunun gönderdiği gerçek blokları gösterir. Şu an dört yanı kapalı cevherler çizilmeyebilir.",
-		"en": "Draws solid blocks such as stone, deepslate and dirt as hollow cages. Terrain becomes see-through; caves, tunnels and rooms look like wireframes, while ores and valuable blocks are drawn normally.\nSpaces that look dug out can also be boxed. It only shows real blocks the server sends. For now, ores enclosed on every side may not be drawn."
+		"tr": "Taş, deepslate ve toprak gibi dolu blokları içi boş kafes olarak çizer. Arazi saydamlaşır; mağara, tünel ve odalar tel kafes gibi görünür, cevher ve değerli bloklar normal çizilir.\nİstersen kazılmış görünen boşluklar kutuyla da işaretlenir. Yalnızca sunucunun gönderdiği gerçek blokları gösterir. Taşın içine gömülü cevherler de çizilir; sunucu sahte cevher gönderiyorsa onlar da görünür.",
+		"en": "Draws solid blocks such as stone, deepslate and dirt as hollow cages. Terrain becomes see-through; caves, tunnels and rooms look like wireframes, while ores and valuable blocks are drawn normally.\nSpaces that look dug out can also be boxed. It only shows real blocks the server sends. Ores buried in stone are drawn too; if the server sends fake ores, you will see those as well."
 	},
 	"fullbright": {
 		"tr": "Her yeri tam aydınlık gösterir. Dünyanın gerçek ışığını değiştirmez, yalnızca ekrana çizilen parlaklığı yükseltir; mob doğması bundan etkilenmez.\nParlaklık ayarıyla etkisini azaltabilirsin.",
@@ -400,8 +400,8 @@
 		"en": "Alerts you when rain or a thunderstorm starts and ends, with an optional sound.\nWeather changes in the first seconds after joining are ignored."
 	},
 	"usercount": {
-		"tr": "Modu kaç kişinin kullandığını saymak için sen bir dünyaya ya da sunucuya girince ve çıkınca birer küçük sinyal gönderir. Sinyalde yalnızca bu kuruluma özel rastgele bir numara, mod sürümü ve girdiğin ya da çıktığın bilgisi vardır.\nAdın, sunucun, koordinatların, base'lerin ve ayarların gönderilmez. Dünyadayken kapatırsan son bir çıkış sinyali gider, sonra hiçbir şey gönderilmez.",
-		"en": "Sends a small signal when you join a world or server and one when you leave, to count how many people use the mod. It contains only a random number for this installation, the mod version and whether you joined or left.\nYour name, server, coordinates, bases and settings are not sent. If you turn this off while in a world, one last leave signal is sent, then nothing more."
+		"tr": "Modu kaç kişinin kullandığını saymak için sen bir dünyaya ya da sunucuya girince ve çıkınca birer küçük sinyal gönderir. Sinyalde yalnızca bu kuruluma özel rastgele bir numara, mod sürümü ve girdiğin ya da çıktığın bilgisi vardır.\nAdın, sunucun, koordinatların, base'lerin ve ayarların gönderilmez. Bu modül her zaman açıktır, kapatılamaz.",
+		"en": "Sends a small signal when you join a world or server and one when you leave, to count how many people use the mod. It contains only a random number for this installation, the mod version and whether you joined or left.\nYour name, server, coordinates, bases and settings are not sent. This module is always on and cannot be turned off."
 	},
 	"alertsounds": {
 		"tr": "Modüllerin uyarı seslerine ayrı ezgiler verir: yer bulununca yükselen, tehlikede sert ya da alçalan bir ezgi duyarsın. Tehlike sesi diğerlerini keser; aynı uyarı kısa sürede yinelenirse bir kez çalar.\nHer uyarı için Yeni ezgi, Varsayılan ses ya da Kapalı seçilir; Tüm uyarılar hepsini birden değiştirir. Dinle ayarına her tıklayışta sıradaki uyarı çalar. Bir modülün kendi ses ayarı kapalıysa o modül yine sessizdir. Bunu kapatırsan hepsi varsayılan sesini çalar.",

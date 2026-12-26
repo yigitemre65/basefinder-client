@@ -112,6 +112,12 @@ public class BaseFinderClient implements ClientModInitializer {
 	public static final String MOD_ID = "basefinder";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
+	/** Yüklü mod sürümü, ör. "1.0.6-beta" (fabric.mod.json'dan; sürüm yalnızca gradle.properties'te yazılır). */
+	public static String version() {
+		return net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer(MOD_ID)
+				.map(mod -> mod.getMetadata().getVersion().getFriendlyString()).orElse("?");
+	}
+
 	/** Tek örnek yeniden kullanılır ki pencere konumu ve seçili sekme kapatıp açınca korunsun. */
 	private @Nullable ClickGuiScreen clickGui;
 	private @Nullable PanelGuiScreen panelGui;

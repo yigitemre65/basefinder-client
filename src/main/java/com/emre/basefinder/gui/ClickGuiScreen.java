@@ -145,7 +145,6 @@ public class ClickGuiScreen extends Screen {
 	private static final int PARTICLE_COUNT = 28;
 	/** Silme düğmesi ilk tıklamada "Emin misin?" olur; bu süre içinde ikinci tıklama siler. */
 	private static final long CONFIRM_MILLIS = 3000L;
-	private static final String VERSION = "SÜRÜM 1.0.5";
 	private static final float TITLE_SCALE = 1.25F;
 
 	/** Discord düğmesinin rengi: temadan bağımsız, Discord'un kendi moru. */
@@ -1374,7 +1373,7 @@ public class ClickGuiScreen extends Screen {
 
 		y = drawSectionTitle(graphics, Lang.t("Bilgi"), left, y + 10);
 		long enabled = modules.all().stream().filter(Module::isEnabled).count();
-		Ui.small(graphics, font, "BaseFinder 1.0.5  ·  " + modules.all().size() + Lang.t(" modül, ") + enabled + Lang.t(" açık"), left + 4, y + 2, COLOR_TEXT_DIM);
+		Ui.small(graphics, font, "BaseFinder " + com.emre.basefinder.BaseFinderClient.version() + "  ·  " + modules.all().size() + Lang.t(" modül, ") + enabled + Lang.t(" açık"), left + 4, y + 2, COLOR_TEXT_DIM);
 		Ui.small(graphics, font, Lang.t("Ayarlar config/basefinder.properties, profiller config/basefinder/profiles içinde."), left + 4, y + 12, COLOR_TEXT_FAINT);
 		return y + 22;
 	}

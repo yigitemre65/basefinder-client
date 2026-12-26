@@ -118,12 +118,15 @@ public class XRayModule extends Module implements ChunkTracker.Listener {
 		return active && CAGE.computeIfAbsent(state, s -> s.isSolidRender() && !visibleBlocks.contains(s.getBlock()));
 	}
 
-	/** Mesh derleyicisinin istediği model: kafes bloğunda kafes, diğerlerinde orijinali. */
+	/** Mesh derleyicisinin istediği model: dolu blokta kafes, cevher ve değerli blokta bütün yüzleri açık hali, diğerlerinde orijinali. */
 	public static BlockStateModel model(BlockState state, BlockStateModel original) {
 		if (active && state.is(Blocks.BEDROCK)) {
 			return CageModels.empty(original);
 		}
-		return isCage(state) ? CageModels.cage(original) : original;
+		if (isCage(state)) {
+			return CageModels.cage(original);
+		}
+		return active && visibleBlocks.contains(state.getBlock()) ? CageModels.exposed(original) : original;
 	}
 
 	private static Set<Block> buildVisibleBlocks() {

@@ -3,6 +3,19 @@
 All notable changes to the mod are listed here, newest first. Downloads are on the
 [Releases page](https://github.com/yigitemre65/basefinder-client/releases).
 
+## 1.0.6-beta - 2026-12-26
+
+### Added
+- Mod icon, shown in mod lists.
+
+### Changed
+- **User Count** is now always on and can no longer be turned off, including for players who had turned it off. What it sends
+  has not changed: a random number for your installation, the mod version and whether you joined or left.
+
+### Fixed
+- **X-Ray**: ores and valuable blocks enclosed on every side are now drawn.
+- The version number in the menu now always matches the installed version.
+
 ## 1.0.5-beta - 2026-12-25
 
 ### Added

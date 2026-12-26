@@ -14,7 +14,7 @@
 ![Fabric Loader 0.19.5+](https://img.shields.io/badge/Fabric_Loader-0.19.5%2B-dbd0b4)
 ![Java 25+](https://img.shields.io/badge/Java-25%2B-e76f00)
 
-[![VirusTotal: 0/64 clean](https://img.shields.io/badge/VirusTotal-0%2F64_clean-brightgreen?style=for-the-badge&logo=virustotal)](https://www.virustotal.com/gui/file/46ac932af321c4605996ae459841f9c9aa657e7c6ac482a2501a0352febe4fe8)
+[![VirusTotal: 0/65 clean](https://img.shields.io/badge/VirusTotal-0%2F65_clean-brightgreen?style=for-the-badge&logo=virustotal)](https://www.virustotal.com/gui/file/6972540efa102d379668f6e4f436f77cb53af1878660d61493cbe065b18b3487)
 
 [Website](https://basefinder.basefinder-client.workers.dev/) ·
 [Discord](https://discord.gg/7cTvf3f2k6) ·
@@ -111,7 +111,7 @@ BaseFinder is client-side only. It does not need to be installed on the server.
 
 1. Install [Fabric Loader](https://fabricmc.net/use/installer/) for Minecraft 26.3.
 2. Put [Fabric API](https://modrinth.com/mod/fabric-api) and
-   [basefinder-1.0.5-beta.jar](https://github.com/yigitemre65/basefinder-client/releases/download/v1.0.5-beta/basefinder-1.0.5-beta.jar)
+   [basefinder-1.0.6-beta.jar](https://github.com/yigitemre65/basefinder-client/releases/download/v1.0.6-beta/basefinder-1.0.6-beta.jar)
    into `.minecraft/mods`.
 3. Start the game and press `Right Shift` to open the **ClickGUI**. The **Info** page there explains every module in detail.
 
@@ -120,23 +120,24 @@ Your settings and saved bases are kept.
 
 ## Is it safe?
 
-**Only download the mod from this GitHub page.** Jars sent to you in DMs or posted on other sites are not official.
+**Only download the mod from the [official website](https://basefinder.basefinder-client.workers.dev/) or this GitHub page.** Jars sent to you in DMs or posted on other sites are not official.
 
-The release jar was scanned on VirusTotal: **0 of 64 antivirus engines flagged it**
-([full report](https://www.virustotal.com/gui/file/46ac932af321c4605996ae459841f9c9aa657e7c6ac482a2501a0352febe4fe8)).
+The release jar was scanned on VirusTotal: **0 of 65 antivirus engines flagged it**
+([full report](https://www.virustotal.com/gui/file/6972540efa102d379668f6e4f436f77cb53af1878660d61493cbe065b18b3487)).
 To check that your download is the official file, compare its SHA-256 hash:
 
 ```
-46ac932af321c4605996ae459841f9c9aa657e7c6ac482a2501a0352febe4fe8  basefinder-1.0.5-beta.jar
+6972540efa102d379668f6e4f436f77cb53af1878660d61493cbe065b18b3487  basefinder-1.0.6-beta.jar
 ```
 
-On Windows: `certutil -hashfile basefinder-1.0.5-beta.jar SHA256`
+On Windows: `certutil -hashfile basefinder-1.0.6-beta.jar SHA256`
 
 ## Privacy and network use
 
 - **Anonymous user count.** The mod sends a small signal to the developer when you join a world or server and one when you
   leave, to count how many people use it. It contains only a random number for your installation, the mod version and whether
-  you joined or left, never your name, server, coordinates, saved bases or settings. The counter does not store your IP address. Turn it off with **Misc > User Count**.
+  you joined or left, never your name, server, coordinates, saved bases or settings. The counter does not store your IP address.
+  It is always on and cannot be turned off.
 - **One other web service.** Apart from that and the Minecraft server you play on, the mod only contacts the DonutSMP API
   (`api.donutsmp.net`). It does this only while the **Market** module is on and you have entered your own API key.
 - **Links open only when you click them.** The Discord button asks for confirmation before it opens your browser.
@@ -173,7 +174,6 @@ No. The source code is public so you can read it, but all rights are reserved. S
 
 - This is a beta: features can change or break between versions.
 - Base Finder can only scan chunks that the server has sent to your client.
-- X-Ray does not draw ores that are enclosed on all sides yet.
 - Auto RTP has only been tested in singleplayer. If your server uses a different command for the Nether or the End, change
   it in the module's settings.
 - Auto Totem's optional "Open inventory, equip totem, close" mode is new in 1.0.2-beta, off by default and has not been
@@ -186,7 +186,7 @@ Found something else? [Report it](https://github.com/yigitemre65/basefinder-clie
 
 Plans can change, and there are no fixed dates.
 
-- **X-Ray** (planned): draw ores that are enclosed on all sides.
+- **Auto Enchant** (planned): fix it getting stuck when your inventory is full.
 
 Ideas are welcome in `#suggestions` on [Discord](https://discord.gg/7cTvf3f2k6).
 

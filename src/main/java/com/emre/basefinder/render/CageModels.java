@@ -2,6 +2,7 @@ package com.emre.basefinder.render;
 
 import com.emre.basefinder.modules.XRayModule;
 import net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter;
+import net.fabricmc.fabric.api.util.TriState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.model.geom.builders.UVPair;
@@ -17,6 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -40,6 +42,7 @@ public final class CageModels {
 
 	private static final Map<BlockStateModel, BlockStateModel> CACHE = new ConcurrentHashMap<>();
 	private static final Map<BlockStateModel, BlockStateModel> EMPTY = new ConcurrentHashMap<>();
+	private static final Map<BlockStateModel, BlockStateModel> EXPOSED = new ConcurrentHashMap<>();
 
 	private CageModels() {
 	}
@@ -48,10 +51,16 @@ public final class CageModels {
 	public static void clear() {
 		CACHE.clear();
 		EMPTY.clear();
+		EXPOSED.clear();
 	}
 
 	public static BlockStateModel cage(BlockStateModel original) {
 		return CACHE.computeIfAbsent(original, CageModels::build);
+	}
+
+	/** Normal görünen blok (cevher, değerli blok): kafes komşuya bakan yüzleri de çizilir. */
+	public static BlockStateModel exposed(BlockStateModel original) {
+		return EXPOSED.computeIfAbsent(original, ExposedModel::new);
 	}
 
 	/** Hiç çizilmeyen model (X-Ray açıkken katman kayası). */
@@ -212,6 +221,51 @@ public final class CageModels {
 		@Override
 		public int materialFlags() {
 			return flags;
+		}
+	}
+
+	/**
+	 * Oyun, dolu bir komşuya yaslanan yüzü çizmez; taşın içindeki cevher bu yüzden kafeslerin arasından görünmezdi. Kafes
+	 * komşuya bakan yüzlerin elenmesi kaldırılır. Işık komşudan alınır ve taşın içi karanlıktır, bu yüzden o yüzler tam
+	 * aydınlık ve gölgesiz çizilir. Aynı cevherlerin birbirine bakan yüzleri elenmeye devam eder.
+	 */
+	private record ExposedModel(BlockStateModel original) implements BlockStateModel {
+		@Override
+		public void emitQuads(QuadEmitter emitter, BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random,
+				Predicate<Direction> cullTest) {
+			emitter.pushTransform(quad -> {
+				if (facesCage(level, pos, quad.cullFace())) {
+					quad.cullFace(null);
+					quad.emissive(true);
+					quad.ambientOcclusion(TriState.FALSE);
+				}
+				return true;
+			});
+			try {
+				original.emitQuads(emitter, level, pos, state, random,
+						direction -> !facesCage(level, pos, direction) && cullTest.test(direction));
+			} finally {
+				emitter.popTransform();
+			}
+		}
+
+		private static boolean facesCage(BlockAndTintGetter level, BlockPos pos, @Nullable Direction direction) {
+			return direction != null && XRayModule.isCage(level.getBlockState(pos.relative(direction)));
+		}
+
+		@Override
+		public void collectParts(RandomSource random, List<BlockStateModelPart> out) {
+			original.collectParts(random, out);
+		}
+
+		@Override
+		public Material.Baked particleMaterial() {
+			return original.particleMaterial();
+		}
+
+		@Override
+		public int materialFlags() {
+			return original.materialFlags();
 		}
 	}
 }
