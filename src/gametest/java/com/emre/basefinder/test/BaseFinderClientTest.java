@@ -229,6 +229,13 @@ public class BaseFinderClientTest implements FabricClientGameTest {
 			}
 			return;
 		}
+		if ("guncelleme".equals(only)) {
+			try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
+				singleplayer.getConnection().waitForChunksRender();
+				testUpdateNotifier(context);
+			}
+			return;
+		}
 		// Uyarı ezgilerini kulakla dinlemek için: her birini adı ve ne zaman çıktığıyla sırayla çalar
 		if ("sesgoster".equals(only)) {
 			try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
@@ -4021,6 +4028,85 @@ public class BaseFinderClientTest implements FabricClientGameTest {
 			throw new AssertionError("Uyarı Sesleri menüden değişmedi: " + chosen);
 		}
 		System.out.println("[ses] tamam");
+	}
+
+	/**
+	 * Güncelleme bildirimi: aynı sürümde ve bozuk yanıtta susar, yeni sürümü sonraki girişte bir kez haber verir, oynarken yeniden sormaz, istekte
+	 * kimlik göndermez; modül kapalıyken siteye hiç sorulmaz.
+	 */
+	private static void testUpdateNotifier(ClientGameTestContext context) {
+		String installed = com.emre.basefinder.BaseFinderClient.version();
+		String[][] versions = {{"1.0.7-beta", "1.0.6-beta", "true"}, {"1.0.10-beta", "1.0.9-beta", "true"}, {"1.0.6", "1.0.6-beta", "true"},
+				{"1.0.6-beta", "1.0.6-beta", "false"}, {"1.0.5-beta", "1.0.6-beta", "false"}, {"<html>9.9.9</html>", "1.0.6-beta", "false"},
+				{"", "1.0.6-beta", "false"}, {"9.9.9 visit evil.com", "1.0.6-beta", "false"}};
+		for (String[] row : versions) {
+			if (com.emre.basefinder.util.UpdateCheck.isNewer(row[0], row[1]) != Boolean.parseBoolean(row[2])) {
+				throw new AssertionError("Sürüm karşılaştırması yanlış: " + String.join(" / ", row));
+			}
+		}
+		java.util.concurrent.atomic.AtomicReference<String> answer = new java.util.concurrent.atomic.AtomicReference<>(installed);
+		List<String> requests = new java.util.concurrent.CopyOnWriteArrayList<>();
+		com.sun.net.httpserver.HttpServer server;
+		try {
+			server = com.sun.net.httpserver.HttpServer.create(new java.net.InetSocketAddress("127.0.0.1", 0), 0);
+		} catch (java.io.IOException e) {
+			throw new AssertionError("Test sunucusu açılamadı", e);
+		}
+		server.createContext("/version.txt", exchange -> {
+			requests.add(exchange.getRequestMethod() + " " + exchange.getRequestURI() + " " + exchange.getRequestHeaders().get("User-Agent")
+					+ " " + exchange.getRequestBody().readAllBytes().length);
+			byte[] body = (answer.get() + "\n").getBytes(java.nio.charset.StandardCharsets.UTF_8);
+			exchange.sendResponseHeaders(200, body.length);
+			exchange.getResponseBody().write(body);
+			exchange.close();
+		});
+		server.start();
+		Lang.force(Lang.MODE_ENGLISH);
+		try {
+			context.runOnClient(mc -> {
+				if (!find("updatenotifier").isEnabled()) {
+					throw new AssertionError("Güncelleme bildirimi varsayılan olarak açık değil");
+				}
+				System.setProperty("basefinder.updateUrl", "http://127.0.0.1:" + server.getAddress().getPort() + "/version.txt");
+				com.emre.basefinder.util.UpdateCheck.resetForTest();
+			});
+			context.waitTicks(200);
+			if (!requests.equals(List.of("GET /version.txt [BaseFinder] 0"))) {
+				throw new AssertionError("Beklenmeyen sorgu: " + requests);
+			}
+			expectAnnounced(context, null);
+			// Oynarken çıkan sürüm ancak yeniden girince duyulur
+			answer.set("99.0.0-beta");
+			context.waitTicks(200);
+			expectAnnounced(context, null);
+			context.runOnClient(mc -> com.emre.basefinder.util.UpdateCheck.rejoinForTest());
+			context.waitTicks(200);
+			expectAnnounced(context, "99.0.0-beta");
+			context.takeScreenshot("guncelleme_bildirimi");
+			// Kapalıyken sorulmaz
+			context.runOnClient(mc -> {
+				find("updatenotifier").setEnabled(false);
+				com.emre.basefinder.util.UpdateCheck.resetForTest();
+			});
+			context.waitTicks(200);
+			if (requests.size() != 2) {
+				throw new AssertionError("Kapalıyken de soruldu: " + requests);
+			}
+			expectAnnounced(context, null);
+			System.out.println("[guncelleme] tamam");
+		} finally {
+			System.clearProperty("basefinder.updateUrl");
+			context.runOnClient(mc -> find("updatenotifier").setEnabled(true));
+			Lang.force(Lang.MODE_TURKISH);
+			server.stop(0);
+		}
+	}
+
+	private static void expectAnnounced(ClientGameTestContext context, String version) {
+		String announced = context.computeOnClient(mc -> com.emre.basefinder.util.UpdateCheck.announcedForTest());
+		if (!java.util.Objects.equals(announced, version)) {
+			throw new AssertionError("Haber verilen sürüm " + announced + ", beklenen " + version);
+		}
 	}
 
 	/**

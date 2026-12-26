@@ -84,5 +84,6 @@ public final class KryptonFeatures {
 		modules.register(new com.emre.basefinder.modules.StreamerModeModule());
 		modules.register(new com.emre.basefinder.modules.misc.UserCountModule());
 		modules.register(new com.emre.basefinder.modules.misc.AlertSoundsModule());
+		modules.register(new com.emre.basefinder.modules.misc.UpdateNotifierModule());
 	}
 }

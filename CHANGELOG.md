@@ -3,6 +3,14 @@
 All notable changes to the mod are listed here, newest first. Downloads are on the
 [Releases page](https://github.com/yigitemre65/basefinder-client/releases).
 
+## 1.0.7-beta - 2026-12-26
+
+### Added
+- **Update Notifier**: tells you in chat when a newer version is out, at most once per version each time you start the game.
+  It only reads the version number from the website. On by default; turn it off in Misc > Update Notifier.
+- Each release is now also scanned on [Modgrade](https://modgrade.com/), next to VirusTotal. The result is linked in the
+  release notes and on the website.
+
 ## 1.0.6-beta - 2026-12-26
 
 ### Added
