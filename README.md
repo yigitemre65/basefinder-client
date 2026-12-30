@@ -14,7 +14,7 @@
 ![Fabric Loader 0.19.5+](https://img.shields.io/badge/Fabric_Loader-0.19.5%2B-dbd0b4)
 ![Java 25+](https://img.shields.io/badge/Java-25%2B-e76f00)
 
-[![VirusTotal: 0/65 clean](https://img.shields.io/badge/VirusTotal-0%2F65_clean-brightgreen?style=for-the-badge&logo=virustotal)](https://www.virustotal.com/gui/file/def43a1aa558c209d905ba81f69ee940d113990ffec5a1d18889285eb0d6a3ad)
+[![VirusTotal: 0/66 clean](https://img.shields.io/badge/VirusTotal-0%2F66_clean-brightgreen?style=for-the-badge&logo=virustotal)](https://www.virustotal.com/gui/file/831470a2221f5f19201d1370cbfbbbc720ad5b76b99cedb842bdc33ed729b4bd)
 
 [Website](https://basefinder.basefinder-client.workers.dev/) ·
 [Discord](https://discord.gg/7cTvf3f2k6) ·
@@ -118,7 +118,7 @@ BaseFinder is client-side only. It does not need to be installed on the server.
 
 1. Install [Fabric Loader](https://fabricmc.net/use/installer/) for Minecraft 26.3.
 2. Put [Fabric API](https://modrinth.com/mod/fabric-api) and
-   [basefinder-1.0.9-beta.jar](https://github.com/yigitemre65/basefinder-client/releases/download/v1.0.9-beta/basefinder-1.0.9-beta.jar)
+   [basefinder-1.0.10-beta.jar](https://github.com/yigitemre65/basefinder-client/releases/download/v1.0.10-beta/basefinder-1.0.10-beta.jar)
    into `.minecraft/mods`.
 3. Start the game and press `Right Shift` to open the **ClickGUI**. The **Info** page there explains every module in detail.
 
@@ -129,15 +129,18 @@ Your settings and saved bases are kept.
 
 **Only download the mod from the [official website](https://basefinder.basefinder-client.workers.dev/) or this GitHub page.** Jars sent to you in DMs or posted on other sites are not official.
 
-The release jar was scanned on VirusTotal: **0 of 65 antivirus engines flagged it**
-([full report](https://www.virustotal.com/gui/file/def43a1aa558c209d905ba81f69ee940d113990ffec5a1d18889285eb0d6a3ad)).
+The release jar was scanned on VirusTotal: **0 of 66 antivirus engines flagged it**
+([full report](https://www.virustotal.com/gui/file/831470a2221f5f19201d1370cbfbbbc720ad5b76b99cedb842bdc33ed729b4bd)).
 To check that your download is the official file, compare its SHA-256 hash:
 
 ```
-def43a1aa558c209d905ba81f69ee940d113990ffec5a1d18889285eb0d6a3ad  basefinder-1.0.9-beta.jar
+831470a2221f5f19201d1370cbfbbbc720ad5b76b99cedb842bdc33ed729b4bd  basefinder-1.0.10-beta.jar
 ```
 
-On Windows: `certutil -hashfile basefinder-1.0.9-beta.jar SHA256`
+On Windows: `certutil -hashfile basefinder-1.0.10-beta.jar SHA256`
+
+You can also check your jar on the [website](https://basefinder.basefinder-client.workers.dev/#safety). The file is not uploaded.
+Modified jars are not supported and do not work.
 
 ## Privacy and network use
 

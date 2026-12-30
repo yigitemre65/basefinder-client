@@ -3,6 +3,13 @@
 All notable changes to the mod are listed here, newest first. Downloads are on the
 [Releases page](https://github.com/yigitemre65/basefinder-client/releases).
 
+## 1.0.10-beta - 2026-12-30
+
+### Changed
+- Better protection against modified and fake copies of the mod. A modified jar does not work.
+- Safer update notice.
+- You can check on the [website](https://basefinder.basefinder-client.workers.dev/#safety) if your jar is the official one.
+
 ## 1.0.9-beta - 2026-12-28
 
 ### Added
